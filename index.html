@@ -12,7 +12,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:#f7f1df;font-family:Arial,sans-serif}
 header{text-align:center;padding:22px 18px 15px;border-bottom:1px solid var(--line)}
-.logo{font: bold 30px Georgia,serif;letter-spacing:5px;color:var(--gold)}
+.logo{font:bold 30px Georgia,serif;letter-spacing:5px;color:var(--gold)}
 header p{margin:7px 0 0;color:var(--muted);font-size:12px;letter-spacing:2px}
 main{max-width:850px;margin:auto;padding:16px}
 .section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:15px}
@@ -43,9 +43,10 @@ footer{text-align:center;color:#716a5c;font-size:11px;padding:10px 15px 25px}
 </head>
 <body>
 <header>
- <div class="logo">EMCON</div>
- <p>AI PRODUCT AD STUDIO</p>
+<div class="logo">EMCON</div>
+<p>AI PRODUCT AD STUDIO</p>
 </header>
+
 <main>
 <div class="workspace">
 <div>
@@ -53,10 +54,10 @@ footer{text-align:center;color:#716a5c;font-size:11px;padding:10px 15px 25px}
 <h2>01 / PRODUCT PHOTO</h2>
 <button type="button" class="upload" id="pickPhoto">
 <strong>＋ UPLOAD PRODUCT PHOTO</strong>
-<small>Tap to choose an image from your phone gallery</small>
+<small>Tap to choose from your phone gallery</small>
 </button>
-<input id="productFile" type="file" accept="image/*">
-<p class="hint">Choose a clear product photo. Maximum file size: 15 MB.</p>
+<input id="productFile" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
+<p class="hint">JPG, PNG or WEBP · Maximum 15 MB</p>
 <div class="status" id="photoStatus" aria-live="polite"></div>
 </section>
 
@@ -110,217 +111,369 @@ footer{text-align:center;color:#716a5c;font-size:11px;padding:10px 15px 25px}
 </div>
 </div>
 </main>
+
 <footer>EMCON AI STUDIO · CREATE WITH PURPOSE</footer>
 
 <script>
 (()=>{
 "use strict";
 const $=id=>document.getElementById(id);
-const canvas=$("adCanvas"),ctx=canvas.getContext("2d");
+const canvas=$("adCanvas");
+const ctx=canvas.getContext("2d");
 const W=1080,H=1920,GOLD="#d4af37";
-let productImage=null,backgroundImage=null;
-let productUrl=null,backgroundUrl=null;
-let template="gold",busy=false;
 
-function status(id,msg){$(id).textContent=msg}
+let productImage=null;
+let backgroundImage=null;
+let productData=null;
+let backgroundData=null;
+let template="gold";
+let busy=false;
+
+function status(id,message){$(id).textContent=message}
+
 function roundedRect(x,y,w,h,r,color){
- ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
+ctx.fillStyle=color;
+ctx.beginPath();
+ctx.roundRect(x,y,w,h,r);
+ctx.fill();
 }
+
 function wrapText(text,max,font){
- ctx.font=font;const words=String(text||"").split(/\s+/);
- const lines=[];let line="";
- for(const word of words){
-  const test=line?line+" "+word:word;
-  if(ctx.measureText(test).width>max&&line){lines.push(line);line=word}
-  else line=test;
- }
- if(line)lines.push(line);
- return lines;
+ctx.font=font;
+const words=String(text||"").split(/\s+/);
+const lines=[];
+let line="";
+for(const word of words){
+const test=line?line+" "+word:word;
+if(ctx.measureText(test).width>max&&line){
+lines.push(line);
+line=word;
+}else line=test;
 }
+if(line)lines.push(line);
+return lines;
+}
+
 function drawText(text,x,y,max,font,color,lineHeight){
- const lines=wrapText(text,max,font);
- ctx.font=font;ctx.fillStyle=color;ctx.textAlign="center";ctx.textBaseline="middle";
- lines.forEach((line,i)=>ctx.fillText(line,x,y+i*lineHeight,max));
+const lines=wrapText(text,max,font);
+ctx.font=font;
+ctx.fillStyle=color;
+ctx.textAlign="center";
+ctx.textBaseline="middle";
+lines.forEach((line,i)=>ctx.fillText(line,x,y+i*lineHeight,max));
 }
+
 function cover(img){
- const s=Math.max(W/img.width,H/img.height),sw=W/s,sh=H/s;
- ctx.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,0,0,W,H);
+const scale=Math.max(W/img.width,H/img.height);
+const sw=W/scale,sh=H/scale;
+ctx.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,0,0,W,H);
 }
+
 function drawProduct(img,scale=1){
- const ratio=Math.min(790*scale/img.width,850*scale/img.height);
- const w=img.width*ratio,h=img.height*ratio;
- ctx.save();ctx.shadowColor="rgba(0,0,0,.5)";ctx.shadowBlur=45;
- ctx.drawImage(img,(W-w)/2,(H-h)/2+70,w,h);ctx.restore();
+const ratio=Math.min(790*scale/img.width,850*scale/img.height);
+const w=img.width*ratio,h=img.height*ratio;
+ctx.save();
+ctx.shadowColor="rgba(0,0,0,.5)";
+ctx.shadowBlur=45;
+ctx.drawImage(img,(W-w)/2,(H-h)/2+70,w,h);
+ctx.restore();
 }
+
 function render(time=0,animate=false){
- if(backgroundImage){
-  cover(backgroundImage);ctx.fillStyle="rgba(5,5,5,.24)";ctx.fillRect(0,0,W,H);
- }else{
-  const g=ctx.createLinearGradient(0,0,W,H);
-  if(template==="spot"){
-   g.addColorStop(0,"#080706");g.addColorStop(.48,"#30230e");g.addColorStop(1,"#050505");
-  }else if(template==="studio"){
-   g.addColorStop(0,"#26231d");g.addColorStop(.5,"#0c0b09");g.addColorStop(1,"#050505");
-  }else{
-   g.addColorStop(0,"#20190d");g.addColorStop(.5,"#090806");g.addColorStop(1,"#050505");
-  }
-  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  const glow=ctx.createRadialGradient(W/2,800,20,W/2,800,700);
-  glow.addColorStop(0,"rgba(212,175,55,.24)");glow.addColorStop(1,"rgba(212,175,55,0)");
-  ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
- }
- ctx.strokeStyle="rgba(212,175,55,.75)";ctx.lineWidth=4;ctx.strokeRect(48,48,W-96,H-96);
- ctx.textAlign="center";ctx.fillStyle=GOLD;ctx.font="bold 34px Georgia";ctx.fillText("EMCON",W/2,125);
- ctx.fillStyle="rgba(212,175,55,.7)";ctx.fillRect(W/2-65,160,130,3);
-
- const name=$("productName").value.trim();
- const headline=$("headline").value.trim();
- const support=$("support").value.trim();
- const cta=$("cta").value.trim()||"SHOP NOW";
- drawText(headline||"MAKE IT UNFORGETTABLE",W/2,285,900,"bold 72px Georgia","#fff0c5",88);
-
- if(productImage)drawProduct(productImage,animate?1+Math.sin(time/700)*.018:1);
- else{
-  ctx.textAlign="center";ctx.fillStyle="rgba(255,255,255,.35)";
-  ctx.font="32px Arial";ctx.fillText("YOUR PRODUCT PHOTO",W/2,1000);
-  ctx.font="22px Arial";ctx.fillText("Upload an image to get started",W/2,1050);
- }
- if(name)drawText(name,W/2,1460,900,"bold 52px Georgia",GOLD,62);
- if(support)drawText(support,W/2,1550,850,"30px Arial","#eee5d2",43);
- roundedRect(230,1690,620,112,18,GOLD);
- ctx.fillStyle="#100d07";ctx.font="bold 38px Arial";ctx.textAlign="center";ctx.textBaseline="middle";
- ctx.fillText(cta.toUpperCase(),W/2,1746);
- ctx.fillStyle="rgba(255,255,255,.45)";ctx.font="20px Arial";ctx.fillText("DISCOVER MORE",W/2,1850);
+if(backgroundImage){
+cover(backgroundImage);
+ctx.fillStyle="rgba(5,5,5,.24)";
+ctx.fillRect(0,0,W,H);
+}else{
+const g=ctx.createLinearGradient(0,0,W,H);
+if(template==="spot"){
+g.addColorStop(0,"#080706");
+g.addColorStop(.48,"#30230e");
+g.addColorStop(1,"#050505");
+}else if(template==="studio"){
+g.addColorStop(0,"#26231d");
+g.addColorStop(.5,"#0c0b09");
+g.addColorStop(1,"#050505");
+}else{
+g.addColorStop(0,"#20190d");
+g.addColorStop(.5,"#090806");
+g.addColorStop(1,"#050505");
 }
+ctx.fillStyle=g;
+ctx.fillRect(0,0,W,H);
+const glow=ctx.createRadialGradient(W/2,800,20,W/2,800,700);
+glow.addColorStop(0,"rgba(212,175,55,.24)");
+glow.addColorStop(1,"rgba(212,175,55,0)");
+ctx.fillStyle=glow;
+ctx.fillRect(0,0,W,H);
+}
+
+ctx.strokeStyle="rgba(212,175,55,.75)";
+ctx.lineWidth=4;
+ctx.strokeRect(48,48,W-96,H-96);
+ctx.textAlign="center";
+ctx.fillStyle=GOLD;
+ctx.font="bold 34px Georgia";
+ctx.fillText("EMCON",W/2,125);
+ctx.fillStyle="rgba(212,175,55,.7)";
+ctx.fillRect(W/2-65,160,130,3);
+
+const name=$("productName").value.trim();
+const headline=$("headline").value.trim();
+const support=$("support").value.trim();
+const cta=$("cta").value.trim()||"SHOP NOW";
+
+drawText(headline||"MAKE IT UNFORGETTABLE",W/2,285,900,"bold 72px Georgia","#fff0c5",88);
+
+if(productImage){
+drawProduct(productImage,animate?1+Math.sin(time/700)*.018:1);
+}else{
+ctx.textAlign="center";
+ctx.fillStyle="rgba(255,255,255,.35)";
+ctx.font="32px Arial";
+ctx.fillText("YOUR PRODUCT PHOTO",W/2,1000);
+ctx.font="22px Arial";
+ctx.fillText("Upload an image to get started",W/2,1050);
+}
+
+if(name)drawText(name,W/2,1460,900,"bold 52px Georgia",GOLD,62);
+if(support)drawText(support,W/2,1550,850,"30px Arial","#eee5d2",43);
+
+roundedRect(230,1690,620,112,18,GOLD);
+ctx.fillStyle="#100d07";
+ctx.font="bold 38px Arial";
+ctx.textAlign="center";
+ctx.textBaseline="middle";
+ctx.fillText(cta.toUpperCase(),W/2,1746);
+ctx.fillStyle="rgba(255,255,255,.45)";
+ctx.font="20px Arial";
+ctx.fillText("DISCOVER MORE",W/2,1850);
+}
+
 function refresh(){render()}
 
-/* DIRECT ANDROID CHROME GALLERY PICKER */
+/* IMAGE LOADING V4: FILEREADER + DECODE FALLBACK */
+function loadImageFile(file){
+return new Promise((resolve,reject)=>{
+if(!file){reject(new Error("No image selected."));return}
+if(!/^image\/(jpeg|png|webp)$/i.test(file.type)){
+reject(new Error("Please select a JPG, PNG or WEBP image."));
+return;
+}
+if(file.size>15*1024*1024){
+reject(new Error("Image exceeds the 15 MB limit."));
+return;
+}
+const reader=new FileReader();
+
+reader.onerror=()=>reject(new Error("Phone could not read this file."));
+reader.onabort=()=>reject(new Error("Image reading was cancelled."));
+
+reader.onload=async()=>{
+const data=reader.result;
+if(typeof data!=="string"||!data.startsWith("data:image/")){
+reject(new Error("Invalid image data."));
+return;
+}
+
+const img=new Image();
+img.onload=async()=>{
+try{
+if(img.decode)await img.decode();
+if(!img.naturalWidth||!img.naturalHeight){
+throw new Error("Image has no readable dimensions.");
+}
+resolve({img,data});
+}catch(err){
+if(img.naturalWidth&&img.naturalHeight){
+resolve({img,data});
+}else reject(new Error("Image decoding failed. Try saving it again as JPG or PNG."));
+}
+};
+img.onerror=()=>reject(new Error("Chrome could not decode this image. Try another JPG or PNG."));
+img.src=data;
+
+if(img.complete&&img.naturalWidth){
+try{
+if(img.decode)await img.decode();
+resolve({img,data});
+}catch(e){}
+}
+};
+reader.readAsDataURL(file);
+});
+}
+
 $("pickPhoto").addEventListener("click",()=>{
- const picker=$("productFile");
- picker.value="";
- picker.click();
+const picker=$("productFile");
+picker.value="";
+picker.click();
 });
 
-$("productFile").addEventListener("change",e=>{
- const file=e.target.files&&e.target.files[0];
- if(!file)return;
- if(!file.type.startsWith("image/")){
-  status("photoStatus","Please choose an image file.");return;
- }
- if(file.size>15*1024*1024){
-  status("photoStatus","Image is too large. Choose a photo under 15 MB.");return;
- }
- status("photoStatus","Loading your photo...");
- const url=URL.createObjectURL(file);
- const img=new Image();
- img.onload=()=>{
-  if(productUrl)URL.revokeObjectURL(productUrl);
-  productUrl=url;productImage=img;refresh();
-  status("photoStatus","Photo loaded successfully.");
- };
- img.onerror=()=>{
-  URL.revokeObjectURL(url);
-  status("photoStatus","Unable to open this image. Try another photo.");
- };
- img.src=url;
+$("productFile").addEventListener("change",async e=>{
+const file=e.target.files&&e.target.files[0];
+if(!file)return;
+
+status("photoStatus","Reading your photo...");
+$("pickPhoto").disabled=true;
+
+try{
+const result=await loadImageFile(file);
+productImage=result.img;
+productData=result.data;
+refresh();
+status("photoStatus","SUCCESS! Your product photo is loaded.");
+}catch(err){
+status("photoStatus","UPLOAD ERROR: "+err.message);
+}finally{
+$("pickPhoto").disabled=false;
+e.target.value="";
+}
 });
 
 ["productName","headline","support","cta"].forEach(id=>{
- $(id).addEventListener("input",refresh);
+$(id).addEventListener("input",refresh);
 });
+
 document.querySelectorAll(".template").forEach(btn=>{
- btn.addEventListener("click",()=>{
-  document.querySelectorAll(".template").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");template=btn.dataset.template;refresh();
- });
+btn.addEventListener("click",()=>{
+document.querySelectorAll(".template").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+template=btn.dataset.template;
+refresh();
+});
 });
 
 /* AI BACKGROUND */
 $("generateBg").addEventListener("click",async()=>{
- if(busy)return;
- const endpoint=$("workerUrl").value.trim(),prompt=$("scene").value.trim();
- if(!endpoint){status("aiStatus","Enter your Cloudflare Worker URL.");return}
- let parsed;
- try{parsed=new URL(endpoint)}catch{status("aiStatus","Enter a valid Worker URL.");return}
- if(parsed.protocol!=="https:"){status("aiStatus","Worker URL must use HTTPS.");return}
- if(!prompt){status("aiStatus","Describe your background first.");return}
- busy=true;$("generateBg").disabled=true;
- status("aiStatus","Generating background. Please wait...");
- try{
-  const res=await fetch(parsed.href,{
-   method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({prompt:prompt.slice(0,350)})
-  });
-  if(!res.ok)throw new Error("Worker error: "+res.status);
-  const type=res.headers.get("content-type")||"";
-  if(!type.startsWith("image/"))throw new Error("Worker did not return an image.");
-  const blob=await res.blob();
-  if(!blob.size||blob.size>12*1024*1024)throw new Error("Invalid or oversized image.");
-  const url=URL.createObjectURL(blob),img=new Image();
-  img.onload=()=>{
-   if(backgroundUrl)URL.revokeObjectURL(backgroundUrl);
-   backgroundUrl=url;backgroundImage=img;refresh();
-   status("aiStatus","Background generated successfully.");
-  };
-  img.onerror=()=>{URL.revokeObjectURL(url);status("aiStatus","Could not load generated image.")};
-  img.src=url;
- }catch(err){status("aiStatus","Generation failed: "+err.message)}
- finally{busy=false;$("generateBg").disabled=false}
+if(busy)return;
+const endpoint=$("workerUrl").value.trim();
+const prompt=$("scene").value.trim();
+
+if(!endpoint){status("aiStatus","Enter your Cloudflare Worker URL.");return}
+let parsed;
+try{parsed=new URL(endpoint)}catch{
+status("aiStatus","Enter a valid Worker URL.");return;
+}
+if(parsed.protocol!=="https:"){
+status("aiStatus","Worker URL must use HTTPS.");return;
+}
+if(!prompt){status("aiStatus","Describe your background first.");return}
+
+busy=true;
+$("generateBg").disabled=true;
+status("aiStatus","Generating background. Please wait...");
+
+try{
+const response=await fetch(parsed.href,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({prompt:prompt.slice(0,350)})
+});
+if(!response.ok)throw new Error("Worker error: "+response.status);
+const type=response.headers.get("content-type")||"";
+if(!type.startsWith("image/"))throw new Error("Worker did not return an image.");
+
+const blob=await response.blob();
+if(!blob.size||blob.size>12*1024*1024)throw new Error("Invalid or oversized image.");
+
+const reader=new FileReader();
+const data=await new Promise((resolve,reject)=>{
+reader.onload=()=>resolve(reader.result);
+reader.onerror=()=>reject(new Error("Could not read generated image."));
+reader.readAsDataURL(blob);
+});
+const result=await loadImageFile(new File([blob],"background.png",{type:blob.type}));
+backgroundImage=result.img;
+backgroundData=data;
+refresh();
+status("aiStatus","Background generated successfully.");
+}catch(err){
+status("aiStatus","Generation failed: "+err.message);
+}finally{
+busy=false;
+$("generateBg").disabled=false;
+}
 });
 
 /* PNG EXPORT */
 $("downloadPng").addEventListener("click",()=>{
- refresh();status("exportStatus","Preparing PNG...");
- canvas.toBlob(blob=>{
-  if(!blob){status("exportStatus","PNG export failed.");return}
-  const url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download="EMCON-product-ad.png";
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),2000);
-  status("exportStatus","PNG download started.");
- },"image/png");
+refresh();
+status("exportStatus","Preparing PNG...");
+canvas.toBlob(blob=>{
+if(!blob){status("exportStatus","PNG export failed.");return}
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="EMCON-product-ad.png";
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),2000);
+status("exportStatus","PNG download started.");
+},"image/png");
 });
 
 /* VIDEO EXPORT */
 $("downloadVideo").addEventListener("click",()=>{
- if(!window.MediaRecorder||!canvas.captureStream){
-  status("exportStatus","Video recording is not supported. Try PNG export.");return;
- }
- const types=["video/mp4;codecs=avc1","video/webm;codecs=vp9","video/webm"];
- const mime=types.find(t=>MediaRecorder.isTypeSupported(t));
- if(!mime){status("exportStatus","Video format is not supported.");return}
- const stream=canvas.captureStream(30),chunks=[];
- let recorder;
- try{recorder=new MediaRecorder(stream,{mimeType:mime})}
- catch{stream.getTracks().forEach(t=>t.stop());status("exportStatus","Could not start video.");return}
- recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
- recorder.onerror=()=>{
-  stream.getTracks().forEach(t=>t.stop());status("exportStatus","Video recording failed.");
- };
- recorder.onstop=()=>{
-  stream.getTracks().forEach(t=>t.stop());
-  const blob=new Blob(chunks,{type:mime});
-  if(!blob.size){status("exportStatus","Video file is empty.");return}
-  const url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download=mime.includes("mp4")?"EMCON-ad.mp4":"EMCON-ad.webm";
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),2000);
-  status("exportStatus","Video download started.");
- };
- status("exportStatus","Creating your 6-second video...");
- recorder.start();
- const start=performance.now();
- function animate(now){
-  render(now-start,true);
-  if(now-start<6000)requestAnimationFrame(animate);
-  else recorder.stop();
- }
- requestAnimationFrame(animate);
+if(!window.MediaRecorder||!canvas.captureStream){
+status("exportStatus","Video recording is not supported. Try PNG export.");
+return;
+}
+const types=["video/mp4;codecs=avc1","video/webm;codecs=vp9","video/webm"];
+const mime=types.find(t=>MediaRecorder.isTypeSupported(t));
+if(!mime){status("exportStatus","Video format is not supported.");return}
+
+const stream=canvas.captureStream(30);
+const chunks=[];
+let recorder;
+try{recorder=new MediaRecorder(stream,{mimeType:mime})}
+catch{
+stream.getTracks().forEach(t=>t.stop());
+status("exportStatus","Could not start video.");
+return;
+}
+
+recorder.ondataavailable=e=>{
+if(e.data&&e.data.size)chunks.push(e.data);
+};
+recorder.onerror=()=>{
+stream.getTracks().forEach(t=>t.stop());
+status("exportStatus","Video recording failed.");
+};
+recorder.onstop=()=>{
+stream.getTracks().forEach(t=>t.stop());
+const blob=new Blob(chunks,{type:mime});
+if(!blob.size){status("exportStatus","Video file is empty.");return}
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download=mime.includes("mp4")?"EMCON-ad.mp4":"EMCON-ad.webm";
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),2000);
+status("exportStatus","Video download started.");
+};
+
+status("exportStatus","Creating your 6-second video...");
+recorder.start();
+const start=performance.now();
+
+function animate(now){
+render(now-start,true);
+if(now-start<6000)requestAnimationFrame(animate);
+else recorder.stop();
+}
+requestAnimationFrame(animate);
 });
 
 refresh();
+
 if("serviceWorker" in navigator){
- window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./sw.js").catch(()=>{});
+});
 }
 })();
 </script>
