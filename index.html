@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0907">
 <title>EMCON AI Studio</title>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -11,34 +11,34 @@
 :root{--bg:#0a0907;--panel:#15130f;--gold:#d4af37;--gold2:#f2d675;--muted:#a9a092;--line:#383124}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:#f7f1df;font-family:Arial,sans-serif}
-header{padding:22px 18px 15px;text-align:center;border-bottom:1px solid var(--line)}
-.logo{font-family:Georgia,serif;font-size:30px;letter-spacing:5px;color:var(--gold);font-weight:bold}
+header{text-align:center;padding:22px 18px 15px;border-bottom:1px solid var(--line)}
+.logo{font: bold 30px Georgia,serif;letter-spacing:5px;color:var(--gold)}
 header p{margin:7px 0 0;color:var(--muted);font-size:12px;letter-spacing:2px}
 main{max-width:850px;margin:auto;padding:16px}
 .section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:15px}
 h2{font-size:15px;color:var(--gold);margin:0 0 14px;letter-spacing:1px}
 label{display:block;color:#d8cba8;font-size:12px;margin:13px 0 6px}
-input,textarea,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#090806;color:#fff;font:14px Arial;outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+input,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#090806;color:#fff;font:14px Arial;outline:none}
+input:focus,textarea:focus{border-color:var(--gold)}
 textarea{min-height:70px;resize:vertical}
 button{border:0;border-radius:10px;padding:13px 15px;font-weight:bold;cursor:pointer}
 .primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171107}
 .secondary{background:#262117;color:#f5e5b2;border:1px solid #66552c}
-button:disabled{opacity:.5;cursor:not-allowed}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
-.full{width:100%;margin-top:10px}
-.upload{border:1px dashed var(--gold);border-radius:12px;padding:22px;text-align:center;color:var(--gold2);cursor:pointer;background:#0d0b08}
+button:disabled{opacity:.5}
+.upload{display:block;width:100%;border:1px dashed var(--gold);border-radius:12px;padding:22px;text-align:center;color:var(--gold2);cursor:pointer;background:#0d0b08;font:inherit}
 .upload small{display:block;color:var(--muted);margin-top:7px}
-#productFile{display:none}
-.preview-wrap{width:min(100%,420px);margin:0 auto;background:#050505;border-radius:14px;overflow:hidden}
+#productFile{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.preview-wrap{width:min(100%,420px);margin:auto;background:#050505;border-radius:14px;overflow:hidden}
 canvas{width:100%;height:auto;display:block}
 .template-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .template{background:#211d15;border:1px solid var(--line);color:#e9dba9}
 .template.active{border:2px solid var(--gold);color:var(--gold2)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.full{width:100%;margin-top:10px}
 .status{font-size:12px;color:var(--muted);min-height:18px;margin-top:10px;line-height:1.5}
 .hint{font-size:11px;color:var(--muted);line-height:1.5}
 footer{text-align:center;color:#716a5c;font-size:11px;padding:10px 15px 25px}
-@media(min-width:700px){.workspace{display:grid;grid-template-columns:1fr 1fr;gap:15px}.workspace .section{margin-bottom:0}}
+@media(min-width:700px){.workspace{display:grid;grid-template-columns:1fr 1fr;gap:15px}}
 </style>
 </head>
 <body>
@@ -46,149 +46,115 @@ footer{text-align:center;color:#716a5c;font-size:11px;padding:10px 15px 25px}
  <div class="logo">EMCON</div>
  <p>AI PRODUCT AD STUDIO</p>
 </header>
-
 <main>
- <div class="workspace">
-  <div>
-   <section class="section">
-    <h2>01 / PRODUCT PHOTO</h2>
-    <label class="upload" for="productFile">
-     <strong>＋ UPLOAD PRODUCT PHOTO</strong>
-     <small>Choose an image from your phone gallery</small>
-    </label>
-    <input id="productFile" type="file" accept="image/*">
-    <p class="hint">Use a clear product photo. Your original product image will be kept intact in the advertisement.</p>
-   </section>
+<div class="workspace">
+<div>
+<section class="section">
+<h2>01 / PRODUCT PHOTO</h2>
+<button type="button" class="upload" id="pickPhoto">
+<strong>＋ UPLOAD PRODUCT PHOTO</strong>
+<small>Tap to choose an image from your phone gallery</small>
+</button>
+<input id="productFile" type="file" accept="image/*">
+<p class="hint">Choose a clear product photo. Maximum file size: 15 MB.</p>
+<div class="status" id="photoStatus" aria-live="polite"></div>
+</section>
 
-   <section class="section">
-    <h2>02 / ADVERTISEMENT TEXT</h2>
-    <label for="productName">Product name</label>
-    <input id="productName" maxlength="70" placeholder="Example: Enzo Scents 50ML">
+<section class="section">
+<h2>02 / ADVERTISEMENT TEXT</h2>
+<label for="productName">Product name</label>
+<input id="productName" maxlength="70" placeholder="Example: Enzo Scents 50ML">
+<label for="headline">Main headline</label>
+<input id="headline" maxlength="90" placeholder="Your next favorite scent.">
+<label for="support">Supporting line</label>
+<textarea id="support" maxlength="180" placeholder="A little detail that makes people want to know more."></textarea>
+<label for="cta">Call to action</label>
+<input id="cta" maxlength="45" value="SHOP NOW">
+<label>Design template</label>
+<div class="template-row">
+<button class="template active" data-template="gold">GOLD</button>
+<button class="template" data-template="spot">SPOTLIGHT</button>
+<button class="template" data-template="studio">STUDIO</button>
+</div>
+</section>
 
-    <label for="headline">Main headline</label>
-    <input id="headline" maxlength="90" placeholder="Your next favorite scent.">
+<section class="section">
+<h2>03 / AI BACKGROUND</h2>
+<label for="scene">Describe your background</label>
+<textarea id="scene" maxlength="350" placeholder="Luxury black marble surface, warm golden lights, premium studio atmosphere"></textarea>
+<label for="workerUrl">Cloudflare Worker URL</label>
+<input id="workerUrl" type="url" placeholder="https://your-worker.workers.dev">
+<button class="primary full" id="generateBg">GENERATE AI BACKGROUND</button>
+<p class="hint">Requires a deployed Cloudflare Worker with a Workers AI binding.</p>
+<div class="status" id="aiStatus" aria-live="polite"></div>
+</section>
+</div>
 
-    <label for="support">Supporting line</label>
-    <textarea id="support" maxlength="180" placeholder="A little detail that makes people want to know more."></textarea>
-
-    <label for="cta">Call to action</label>
-    <input id="cta" maxlength="45" value="SHOP NOW">
-
-    <label>Design template</label>
-    <div class="template-row">
-     <button class="template active" data-template="gold">GOLD</button>
-     <button class="template" data-template="spot">SPOTLIGHT</button>
-     <button class="template" data-template="studio">STUDIO</button>
-    </div>
-   </section>
-
-   <section class="section">
-    <h2>03 / AI BACKGROUND</h2>
-    <label for="scene">Describe the background you want</label>
-    <textarea id="scene" maxlength="350" placeholder="Example: Luxury black marble surface, warm golden lights, elegant premium studio atmosphere"></textarea>
-    <label for="workerUrl">Cloudflare Worker URL</label>
-    <input id="workerUrl" type="url" placeholder="https://your-worker.workers.dev">
-    <button class="primary full" id="generateBg">GENERATE AI BACKGROUND</button>
-    <p class="hint">Requires your deployed Cloudflare Worker with a Workers AI binding. AI generates the background only; your product photo is added separately.</p>
-    <div class="status" id="aiStatus" aria-live="polite"></div>
-   </section>
-  </div>
-
-  <div>
-   <section class="section">
-    <h2>04 / LIVE PREVIEW</h2>
-    <div class="preview-wrap">
-     <canvas id="adCanvas" width="1080" height="1920"></canvas>
-    </div>
-    <p class="hint">Portrait advertisement · 9:16 format</p>
-    <div class="actions">
-     <button class="primary" id="downloadPng">DOWNLOAD PNG</button>
-     <button class="secondary" id="downloadVideo">CREATE VIDEO</button>
-    </div>
-    <div class="status" id="exportStatus" aria-live="polite"></div>
-   </section>
-   <section class="section">
-    <h2>05 / QUICK TIPS</h2>
-    <p class="hint">• Use a high-quality product photo.<br><br>• Keep your headline short and attention-grabbing.<br><br>• Use a supporting line that describes the product without making unverified claims.<br><br>• Preview your design before exporting.</p>
-   </section>
-  </div>
- </div>
+<div>
+<section class="section">
+<h2>04 / LIVE PREVIEW</h2>
+<div class="preview-wrap">
+<canvas id="adCanvas" width="1080" height="1920"></canvas>
+</div>
+<p class="hint">Portrait advertisement · 9:16 format</p>
+<div class="actions">
+<button class="primary" id="downloadPng">DOWNLOAD PNG</button>
+<button class="secondary" id="downloadVideo">CREATE VIDEO</button>
+</div>
+<div class="status" id="exportStatus" aria-live="polite"></div>
+</section>
+<section class="section">
+<h2>05 / QUICK TIPS</h2>
+<p class="hint">• Use a clear product photo.<br><br>• Keep your headline short and attractive.<br><br>• Use accurate product descriptions.<br><br>• Preview your design before exporting.</p>
+</section>
+</div>
+</div>
 </main>
 <footer>EMCON AI STUDIO · CREATE WITH PURPOSE</footer>
 
 <script>
-(() => {
+(()=>{
 "use strict";
+const $=id=>document.getElementById(id);
+const canvas=$("adCanvas"),ctx=canvas.getContext("2d");
+const W=1080,H=1920,GOLD="#d4af37";
+let productImage=null,backgroundImage=null;
+let productUrl=null,backgroundUrl=null;
+let template="gold",busy=false;
 
-const $ = id => document.getElementById(id);
-const canvas = $("adCanvas");
-const ctx = canvas.getContext("2d");
-const W = canvas.width, H = canvas.height;
-
-let productImage = null;
-let backgroundImage = null;
-let productUrl = null;
-let backgroundUrl = null;
-let template = "gold";
-let animationFrame = null;
-let busy = false;
-
-const GOLD = "#d4af37";
-
+function status(id,msg){$(id).textContent=msg}
 function roundedRect(x,y,w,h,r,color){
- ctx.fillStyle=color;
- ctx.beginPath();
- ctx.roundRect(x,y,w,h,r);
- ctx.fill();
+ ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
 }
-
-function wrapText(text,maxWidth,font){
- ctx.font=font;
- const words=String(text||"").split(/\s+/);
- const lines=[];
- let line="";
+function wrapText(text,max,font){
+ ctx.font=font;const words=String(text||"").split(/\s+/);
+ const lines=[];let line="";
  for(const word of words){
   const test=line?line+" "+word:word;
-  if(ctx.measureText(test).width>maxWidth && line){
-   lines.push(line); line=word;
-  }else line=test;
+  if(ctx.measureText(test).width>max&&line){lines.push(line);line=word}
+  else line=test;
  }
  if(line)lines.push(line);
  return lines;
 }
-
-function drawText(text,x,y,maxWidth,font,color,lineHeight,align="center"){
- const lines=wrapText(text,maxWidth,font);
- ctx.font=font;
- ctx.fillStyle=color;
- ctx.textAlign=align;
- ctx.textBaseline="middle";
- lines.forEach((line,i)=>ctx.fillText(line,x,y+i*lineHeight,maxWidth));
- return lines.length*lineHeight;
+function drawText(text,x,y,max,font,color,lineHeight){
+ const lines=wrapText(text,max,font);
+ ctx.font=font;ctx.fillStyle=color;ctx.textAlign="center";ctx.textBaseline="middle";
+ lines.forEach((line,i)=>ctx.fillText(line,x,y+i*lineHeight,max));
 }
-
-function drawCover(img){
- const scale=Math.max(W/img.width,H/img.height);
- const sw=W/scale, sh=H/scale;
+function cover(img){
+ const s=Math.max(W/img.width,H/img.height),sw=W/s,sh=H/s;
  ctx.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,0,0,W,H);
 }
-
 function drawProduct(img,scale=1){
- const maxW=790*scale, maxH=850*scale;
- const ratio=Math.min(maxW/img.width,maxH/img.height);
+ const ratio=Math.min(790*scale/img.width,850*scale/img.height);
  const w=img.width*ratio,h=img.height*ratio;
- ctx.save();
- ctx.shadowColor="rgba(0,0,0,.5)";
- ctx.shadowBlur=45;
- ctx.drawImage(img,(W-w)/2,(H-h)/2+70,w,h);
- ctx.restore();
+ ctx.save();ctx.shadowColor="rgba(0,0,0,.5)";ctx.shadowBlur=45;
+ ctx.drawImage(img,(W-w)/2,(H-h)/2+70,w,h);ctx.restore();
 }
-
-function drawBackground(){
+function render(time=0,animate=false){
  if(backgroundImage){
-  drawCover(backgroundImage);
-  ctx.fillStyle="rgba(5,5,5,.24)";
-  ctx.fillRect(0,0,W,H);
+  cover(backgroundImage);ctx.fillStyle="rgba(5,5,5,.24)";ctx.fillRect(0,0,W,H);
  }else{
   const g=ctx.createLinearGradient(0,0,W,H);
   if(template==="spot"){
@@ -200,94 +166,61 @@ function drawBackground(){
   }
   ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   const glow=ctx.createRadialGradient(W/2,800,20,W/2,800,700);
-  glow.addColorStop(0,"rgba(212,175,55,.24)");
-  glow.addColorStop(1,"rgba(212,175,55,0)");
+  glow.addColorStop(0,"rgba(212,175,55,.24)");glow.addColorStop(1,"rgba(212,175,55,0)");
   ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
  }
-}
-
-function render(time=0,animate=false){
- drawBackground();
-
- ctx.strokeStyle="rgba(212,175,55,.75)";
- ctx.lineWidth=4;
- ctx.strokeRect(48,48,W-96,H-96);
-
- ctx.textAlign="center";
- ctx.fillStyle=GOLD;
- ctx.font="bold 34px Georgia";
- ctx.fillText("EMCON",W/2,125);
-
- ctx.fillStyle="rgba(212,175,55,.7)";
- ctx.fillRect(W/2-65,160,130,3);
+ ctx.strokeStyle="rgba(212,175,55,.75)";ctx.lineWidth=4;ctx.strokeRect(48,48,W-96,H-96);
+ ctx.textAlign="center";ctx.fillStyle=GOLD;ctx.font="bold 34px Georgia";ctx.fillText("EMCON",W/2,125);
+ ctx.fillStyle="rgba(212,175,55,.7)";ctx.fillRect(W/2-65,160,130,3);
 
  const name=$("productName").value.trim();
  const headline=$("headline").value.trim();
  const support=$("support").value.trim();
  const cta=$("cta").value.trim()||"SHOP NOW";
-
  drawText(headline||"MAKE IT UNFORGETTABLE",W/2,285,900,"bold 72px Georgia","#fff0c5",88);
 
- if(productImage){
-  const zoom=animate?1+Math.sin(time/700)*.018:1;
-  drawProduct(productImage,zoom);
- }else{
-  ctx.textAlign="center";
-  ctx.fillStyle="rgba(255,255,255,.35)";
-  ctx.font="32px Arial";
-  ctx.fillText("YOUR PRODUCT PHOTO",W/2,1000);
-  ctx.font="22px Arial";
-  ctx.fillText("Upload an image to get started",W/2,1050);
+ if(productImage)drawProduct(productImage,animate?1+Math.sin(time/700)*.018:1);
+ else{
+  ctx.textAlign="center";ctx.fillStyle="rgba(255,255,255,.35)";
+  ctx.font="32px Arial";ctx.fillText("YOUR PRODUCT PHOTO",W/2,1000);
+  ctx.font="22px Arial";ctx.fillText("Upload an image to get started",W/2,1050);
  }
-
- if(name){
-  drawText(name,W/2,1460,900,"bold 52px Georgia",GOLD,62);
- }
-
- if(support){
-  drawText(support,W/2,1550,850,"30px Arial","#eee5d2",43);
- }
-
+ if(name)drawText(name,W/2,1460,900,"bold 52px Georgia",GOLD,62);
+ if(support)drawText(support,W/2,1550,850,"30px Arial","#eee5d2",43);
  roundedRect(230,1690,620,112,18,GOLD);
- ctx.fillStyle="#100d07";
- ctx.font="bold 38px Arial";
- ctx.textAlign="center";
- ctx.textBaseline="middle";
+ ctx.fillStyle="#100d07";ctx.font="bold 38px Arial";ctx.textAlign="center";ctx.textBaseline="middle";
  ctx.fillText(cta.toUpperCase(),W/2,1746);
-
- ctx.fillStyle="rgba(255,255,255,.45)";
- ctx.font="20px Arial";
- ctx.fillText("DISCOVER MORE",W/2,1850);
+ ctx.fillStyle="rgba(255,255,255,.45)";ctx.font="20px Arial";ctx.fillText("DISCOVER MORE",W/2,1850);
 }
+function refresh(){render()}
 
-function refresh(){
- if(animationFrame)cancelAnimationFrame(animationFrame);
- render();
-}
+/* DIRECT ANDROID CHROME GALLERY PICKER */
+$("pickPhoto").addEventListener("click",()=>{
+ const picker=$("productFile");
+ picker.value="";
+ picker.click();
+});
 
 $("productFile").addEventListener("change",e=>{
  const file=e.target.files&&e.target.files[0];
  if(!file)return;
- e.target.value="";
  if(!file.type.startsWith("image/")){
-  alert("Please choose an image file.");
-  return;
+  status("photoStatus","Please choose an image file.");return;
  }
  if(file.size>15*1024*1024){
-  alert("Image is too large. Please choose a photo under 15 MB.");
-  return;
+  status("photoStatus","Image is too large. Choose a photo under 15 MB.");return;
  }
+ status("photoStatus","Loading your photo...");
  const url=URL.createObjectURL(file);
  const img=new Image();
  img.onload=()=>{
   if(productUrl)URL.revokeObjectURL(productUrl);
-  productUrl=url;
-  productImage=img;
-  refresh();
+  productUrl=url;productImage=img;refresh();
+  status("photoStatus","Photo loaded successfully.");
  };
  img.onerror=()=>{
   URL.revokeObjectURL(url);
-  alert("Unable to open this image. Please try another photo.");
+  status("photoStatus","Unable to open this image. Try another photo.");
  };
  img.src=url;
 });
@@ -295,155 +228,99 @@ $("productFile").addEventListener("change",e=>{
 ["productName","headline","support","cta"].forEach(id=>{
  $(id).addEventListener("input",refresh);
 });
-
 document.querySelectorAll(".template").forEach(btn=>{
  btn.addEventListener("click",()=>{
   document.querySelectorAll(".template").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
-  template=btn.dataset.template;
-  refresh();
+  btn.classList.add("active");template=btn.dataset.template;refresh();
  });
 });
 
-function setStatus(id,message){$(id).textContent=message;}
-
+/* AI BACKGROUND */
 $("generateBg").addEventListener("click",async()=>{
  if(busy)return;
- const endpoint=$("workerUrl").value.trim();
- const prompt=$("scene").value.trim();
- if(!endpoint){
-  setStatus("aiStatus","Enter your Cloudflare Worker URL first.");
-  return;
- }
+ const endpoint=$("workerUrl").value.trim(),prompt=$("scene").value.trim();
+ if(!endpoint){status("aiStatus","Enter your Cloudflare Worker URL.");return}
  let parsed;
- try{parsed=new URL(endpoint)}catch{
-  setStatus("aiStatus","Please enter a valid Worker URL.");
-  return;
- }
- if(parsed.protocol!=="https:"){
-  setStatus("aiStatus","Worker URL must use HTTPS.");
-  return;
- }
- if(!prompt){
-  setStatus("aiStatus","Describe the background you want first.");
-  return;
- }
-
- busy=true;
- $("generateBg").disabled=true;
- setStatus("aiStatus","Generating your background. Please wait...");
-
+ try{parsed=new URL(endpoint)}catch{status("aiStatus","Enter a valid Worker URL.");return}
+ if(parsed.protocol!=="https:"){status("aiStatus","Worker URL must use HTTPS.");return}
+ if(!prompt){status("aiStatus","Describe your background first.");return}
+ busy=true;$("generateBg").disabled=true;
+ status("aiStatus","Generating background. Please wait...");
  try{
-  const response=await fetch(parsed.href,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
+  const res=await fetch(parsed.href,{
+   method:"POST",headers:{"Content-Type":"application/json"},
    body:JSON.stringify({prompt:prompt.slice(0,350)})
   });
-  if(!response.ok)throw new Error("Worker returned an error ("+response.status+").");
-  const type=response.headers.get("content-type")||"";
+  if(!res.ok)throw new Error("Worker error: "+res.status);
+  const type=res.headers.get("content-type")||"";
   if(!type.startsWith("image/"))throw new Error("Worker did not return an image.");
-  const blob=await response.blob();
-  if(!blob.size||blob.size>12*1024*1024)throw new Error("The generated image is empty or too large.");
-  const url=URL.createObjectURL(blob);
-  const img=new Image();
+  const blob=await res.blob();
+  if(!blob.size||blob.size>12*1024*1024)throw new Error("Invalid or oversized image.");
+  const url=URL.createObjectURL(blob),img=new Image();
   img.onload=()=>{
    if(backgroundUrl)URL.revokeObjectURL(backgroundUrl);
-   backgroundUrl=url;
-   backgroundImage=img;
-   refresh();
-   setStatus("aiStatus","Background generated successfully.");
+   backgroundUrl=url;backgroundImage=img;refresh();
+   status("aiStatus","Background generated successfully.");
   };
-  img.onerror=()=>{
-   URL.revokeObjectURL(url);
-   setStatus("aiStatus","Could not load the generated image.");
-  };
+  img.onerror=()=>{URL.revokeObjectURL(url);status("aiStatus","Could not load generated image.")};
   img.src=url;
- }catch(err){
-  setStatus("aiStatus","Generation failed: "+err.message);
- }finally{
-  busy=false;
-  $("generateBg").disabled=false;
- }
+ }catch(err){status("aiStatus","Generation failed: "+err.message)}
+ finally{busy=false;$("generateBg").disabled=false}
 });
 
+/* PNG EXPORT */
 $("downloadPng").addEventListener("click",()=>{
- refresh();
- setStatus("exportStatus","Preparing PNG...");
+ refresh();status("exportStatus","Preparing PNG...");
  canvas.toBlob(blob=>{
-  if(!blob){
-   setStatus("exportStatus","PNG export failed. Please try again.");
-   return;
-  }
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
+  if(!blob){status("exportStatus","PNG export failed.");return}
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
   a.href=url;a.download="EMCON-product-ad.png";
   document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1500);
-  setStatus("exportStatus","PNG download started.");
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  status("exportStatus","PNG download started.");
  },"image/png");
 });
 
-$("downloadVideo").addEventListener("click",async()=>{
+/* VIDEO EXPORT */
+$("downloadVideo").addEventListener("click",()=>{
  if(!window.MediaRecorder||!canvas.captureStream){
-  setStatus("exportStatus","Video export is not supported by this browser. Try PNG export.");
-  return;
+  status("exportStatus","Video recording is not supported. Try PNG export.");return;
  }
- const mimeTypes=["video/mp4;codecs=avc1","video/webm;codecs=vp9","video/webm"];
- const mime=mimeTypes.find(t=>MediaRecorder.isTypeSupported(t));
- if(!mime){
-  setStatus("exportStatus","This browser does not support video recording.");
-  return;
- }
- const stream=canvas.captureStream(30);
+ const types=["video/mp4;codecs=avc1","video/webm;codecs=vp9","video/webm"];
+ const mime=types.find(t=>MediaRecorder.isTypeSupported(t));
+ if(!mime){status("exportStatus","Video format is not supported.");return}
+ const stream=canvas.captureStream(30),chunks=[];
  let recorder;
- const chunks=[];
- try{
-  recorder=new MediaRecorder(stream,{mimeType:mime});
- }catch{
-  stream.getTracks().forEach(t=>t.stop());
-  setStatus("exportStatus","Could not start video recording.");
-  return;
- }
+ try{recorder=new MediaRecorder(stream,{mimeType:mime})}
+ catch{stream.getTracks().forEach(t=>t.stop());status("exportStatus","Could not start video.");return}
  recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
  recorder.onerror=()=>{
-  stream.getTracks().forEach(t=>t.stop());
-  setStatus("exportStatus","Video recording failed.");
+  stream.getTracks().forEach(t=>t.stop());status("exportStatus","Video recording failed.");
  };
  recorder.onstop=()=>{
   stream.getTracks().forEach(t=>t.stop());
   const blob=new Blob(chunks,{type:mime});
-  if(!blob.size){
-   setStatus("exportStatus","Video file is empty. Please try again.");
-   return;
-  }
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download=mime.includes("mp4")?"EMCON-ad.mp4":"EMCON-ad.webm";
+  if(!blob.size){status("exportStatus","Video file is empty.");return}
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=mime.includes("mp4")?"EMCON-ad.mp4":"EMCON-ad.webm";
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),2000);
-  setStatus("exportStatus","Video download started.");
+  status("exportStatus","Video download started.");
  };
- setStatus("exportStatus","Recording your 6-second advertisement...");
+ status("exportStatus","Creating your 6-second video...");
  recorder.start();
  const start=performance.now();
  function animate(now){
   render(now-start,true);
-  if(now-start<6000){
-   requestAnimationFrame(animate);
-  }else{
-   recorder.stop();
-  }
+  if(now-start<6000)requestAnimationFrame(animate);
+  else recorder.stop();
  }
  requestAnimationFrame(animate);
 });
 
 refresh();
-
 if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./sw.js").catch(()=>{});
- });
+ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 }
 })();
 </script>
