@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="EMCON AI STUDIO - mobile product ad creator">
+<link rel="manifest" href="manifest.webmanifest">
+<title>EMCON AI STUDIO</title>
+<style>
+:root{--bg:#080808;--panel:#121212;--panel2:#191919;--gold:#d6ad55;--gold2:#f3d58a;--muted:#aaa;--line:#333;--white:#f8f5ed}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#211b0e 0,#080808 48%);color:var(--white);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:22px 16px 14px;border-bottom:1px solid #302719;position:sticky;top:0;background:#090909ed;backdrop-filter:blur(12px);z-index:5}
+.brand{font-weight:900;letter-spacing:2px;color:var(--gold2);font-size:20px}.tag{font-size:11px;color:var(--muted);letter-spacing:1.6px}
+main{max-width:980px;margin:auto;padding:16px;display:grid;gap:14px}.hero{padding:22px;border:1px solid #4b3b20;border-radius:18px;background:linear-gradient(135deg,#211a0d,#101010 60%)}h1{font-size:25px;line-height:1.15;margin:0 0 8px}h2{font-size:17px;margin:0 0 12px;color:var(--gold2)}p{margin:6px 0;color:#c8c2b5}.card{background:linear-gradient(160deg,#171717,#101010);border:1px solid var(--line);border-radius:16px;padding:16px}.grid{display:grid;grid-template-columns:1fr;gap:12px}.row{display:flex;gap:10px;flex-wrap:wrap}.field{display:grid;gap:6px;flex:1;min-width:130px}label{font-size:12px;color:#c9b783}input,textarea,select{width:100%;border:1px solid #464033;background:#090909;color:white;border-radius:10px;padding:12px;font:inherit;min-height:44px}textarea{min-height:92px;resize:vertical}button{border:1px solid #8e6d2d;background:linear-gradient(135deg,#e5c16f,#a77c2b);color:#17120a;font-weight:800;border-radius:11px;padding:12px 15px;font:inherit;cursor:pointer}button.secondary{background:#171717;color:var(--gold2);border-color:#5a4829}button:disabled{opacity:.45}.small{font-size:12px;color:var(--muted)}.previewWrap{display:grid;grid-template-columns:1fr;gap:12px}.canvasbox{background:#050505;border:1px solid #4b3b20;border-radius:14px;padding:10px;display:grid;place-items:center;min-height:240px}canvas{max-width:100%;max-height:560px;height:auto;object-fit:contain;border-radius:6px}.output{white-space:pre-wrap;background:#080808;border:1px solid #393329;padding:12px;border-radius:10px;color:#eee;font-size:13px;min-height:50px;overflow-wrap:anywhere}.tabs{display:flex;gap:8px;overflow:auto}.tabs button{white-space:nowrap}.notice{border-left:3px solid var(--gold);padding:9px 12px;background:#1b170f;color:#d7cba9;font-size:13px;border-radius:5px}.pill{display:inline-block;border:1px solid #5d4927;color:var(--gold2);border-radius:99px;padding:4px 9px;font-size:11px;margin:3px 4px 3px 0}
+@media(min-width:760px){main{grid-template-columns:1fr 1fr}.hero,.wide{grid-column:1/-1}.previewWrap{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand">EMCON AI STUDIO</div><div class="tag">PRODUCT CREATIVE LAB · V1</div></header>
+<main>
+<section class="hero wide"><h1>Gawing mas kapansin-pansin ang product mo.</h1><p>Gumawa ng product ad layouts, captions, AI prompts at short promotional video preview — direkta sa browser ng cellphone mo.</p><span class="pill">Mobile friendly</span><span class="pill">No subscription</span><span class="pill">Local-first</span></section>
+
+<section class="card">
+<h2>01 · Product details</h2>
+<div class="field"><label for="product">Product name</label><input id="product" value="Enzo Scents 50ML" placeholder="Hal. Enzo Scents 50ML"></div>
+<div class="row">
+<div class="field"><label for="type">Product category</label><select id="type"><option>Perfume / Fragrance</option><option>Beauty / Skincare</option><option>Fashion</option><option>Food / Beverage</option><option>Gadget / Tech</option><option>Home / Lifestyle</option><option>Other</option></select></div>
+<div class="field"><label for="tone">Ad style</label><select id="tone"><option>Luxury black and gold</option><option>Clean minimal</option><option>Bold and energetic</option><option>Soft elegant</option><option>Modern tech</option></select></div>
+</div>
+<div class="field"><label for="benefit">Main benefit / selling point</label><input id="benefit" placeholder="Hal. fresh scent, long-lasting (only if verified)"></div>
+<div class="field"><label for="offer">Offer / price (optional)</label><input id="offer" placeholder="Hal. ₱299 / sale / free shipping"></div>
+<div class="field"><label for="cta">Call to action</label><input id="cta" value="Check it out today"></div>
+<div class="field"><label for="photo">Upload product photo</label><input id="photo" type="file" accept="image/*"></div>
+<p class="small">Tip: Gumamit ng malinaw na product photo. Huwag maglagay ng claim na hindi nakasaad sa totoong product details.</p>
+</section>
+
+<section class="card">
+<h2>02 · Ad format & design</h2>
+<div class="row"><div class="field"><label for="ratio">Canvas format</label><select id="ratio"><option value="9:16">TikTok / Reels · 9:16</option><option value="1:1">Square · 1:1</option><option value="4:5">Feed · 4:5</option></select></div>
+<div class="field"><label for="headline">Headline</label><input id="headline" value="A SCENT THAT MAKES AN IMPRESSION"></div></div>
+<div class="field"><label for="subline">Supporting line</label><input id="subline" value="Discover your everyday signature scent."></div>
+<div class="row"><button id="render">Create product ad</button><button class="secondary" id="download">Download PNG</button></div>
+<div class="canvasbox"><canvas id="adCanvas" width="540" height="960"></canvas></div>
+</section>
+
+<section class="card">
+<h2>03 · Marketing copy</h2>
+<button id="copygen">Generate caption & hooks</button>
+<div class="small">Editable draft — review product claims and price before posting.</div>
+<label>Caption</label><div class="output" id="caption">Your caption will appear here.</div>
+<label>Opening hooks</label><div class="output" id="hooks">Your hooks will appear here.</div>
+<button class="secondary" id="copycaption">Copy caption</button>
+</section>
+
+<section class="card">
+<h2>04 · AI generation prompts</h2>
+<p class="small">I-copy ang prompt papunta sa AI image/video service na pinili mo. Hindi ito mismo ang nagge-generate ng AI image/video.</p>
+<label>Image prompt</label><div class="output" id="imgPrompt">Complete the product details, then tap Build prompts.</div>
+<label>Video prompt / 20-second storyboard</label><div class="output" id="vidPrompt">A storyboard prompt will appear here.</div>
+<button id="buildPrompts">Build prompts</button><button class="secondary" id="copyPrompts">Copy video prompt</button>
+</section>
+
+<section class="card wide">
+<h2>05 · Short video preview</h2>
+<p>Gumagawa ito ng animated product showcase mula sa uploaded photo at text. I-export bilang WebM kung supported ng browser. Hindi ito AI-generated footage.</p>
+<div class="row"><div class="field"><label for="duration">Duration</label><select id="duration"><option value="10">10 seconds</option><option value="15" selected>15 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option></select></div><div class="field"><label for="motion">Motion</label><select id="motion"><option value="zoom">Slow cinematic zoom</option><option value="pan">Gentle pan</option></select></div></div>
+<div class="row"><button id="previewVideo">Preview animation</button><button id="recordVideo" class="secondary">Export WebM video</button></div>
+<div class="notice" id="videoStatus">Upload a product photo, then preview or export your short showcase.</div>
+</section>
+<section class="card wide">
+<h2>06 · Privacy & limits</h2>
+<p class="small">Your uploaded image is processed in this browser and is not uploaded by this app. This V1 uses local canvas and templates; genuine AI image/video generation requires a connected model/API. Free access and commercial-use rights depend on the provider. No paid API is included.</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let productImg=null, animFrame=null, recording=false;
+const canvas=$('adCanvas'),ctx=canvas.getContext('2d');
+function dims(){let r=$('ratio').value;return r==='1:1'?[800,800]:r==='4:5'?[800,1000]:[540,960]}
+function loadPhoto(file){if(!file)return;let u=URL.createObjectURL(file),im=new Image();im.onload=()=>{productImg=im;renderAd();URL.revokeObjectURL(u)};im.src=u}
+$('photo').addEventListener('change',e=>loadPhoto(e.target.files[0]));
+function drawCover(c,img,x,y,w,h){let s=Math.max(w/img.width,h/img.height),iw=img.width*s,ih=img.height*s;c.drawImage(img,x+(w-iw)/2,y+(h-ih)/2,iw,ih)}
+function renderAd(){
+ let [w,h]=dims();canvas.width=w;canvas.height=h;
+ let g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,'#211a0d');g.addColorStop(.52,'#090909');g.addColorStop(1,'#17120a');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle='#b38a3e';ctx.lineWidth=Math.max(2,w*.004);ctx.strokeRect(w*.035,h*.025,w*.93,h*.95);
+ ctx.fillStyle='#e8c878';ctx.font=`bold ${Math.round(w*.035)}px Arial`;ctx.textAlign='center';ctx.fillText('EMCON AI STUDIO',w/2,h*.085);
+ ctx.fillStyle='#f7f0df';ctx.font=`bold ${Math.round(w*.058)}px Arial`;wrapText(ctx,$('headline').value.toUpperCase(),w/2,h*.16,w*.82,Math.round(w*.07),3);
+ let iy=h*.32, ih=h*.40;
+ if(productImg){drawCover(ctx,productImg,w*.14,iy,w*.72,ih)}else{ctx.fillStyle='#17130c';ctx.fillRect(w*.14,iy,w*.72,ih);ctx.fillStyle='#c6a45d';ctx.font=`${Math.round(w*.04)}px Arial`;ctx.fillText('UPLOAD PRODUCT PHOTO',w/2,iy+ih/2)}
+ ctx.fillStyle='#d9c28f';ctx.font=`${Math.round(w*.034)}px Arial`;wrapText(ctx,$('subline').value,w/2,h*.79,w*.82,Math.round(w*.045),2);
+ ctx.fillStyle='#e5c16f';ctx.font=`bold ${Math.round(w*.043)}px Arial`;ctx.fillText($('product').value.toUpperCase(),w/2,h*.88);
+ ctx.fillStyle='#fff';ctx.font=`${Math.round(w*.032)}px Arial`;ctx.fillText($('offer').value||$('cta').value,w/2,h*.93);
+}
+function wrapText(c,t,x,y,maxWidth,lineHeight,maxLines=3){let words=(t||'').split(/\s+/),line='',lines=[];for(let n of words){let test=line?line+' '+n:n;if(c.measureText(test).width>maxWidth&&line){lines.push(line);line=n}else line=test}if(line)lines.push(line);lines.slice(0,maxLines).forEach((l,i)=>c.fillText(l,x,y+i*lineHeight))}
+$('render').onclick=renderAd;$('ratio').onchange=renderAd;
+['product','headline','subline','offer','cta'].forEach(id=>$(id).addEventListener('input',()=>{}));
+$('download').onclick=()=>{renderAd();let a=document.createElement('a');a.download='emcon-product-ad.png';a.href=canvas.toDataURL('image/png');a.click()};
+function copy(t){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>alert('Copied!')).catch(()=>alert('Select and copy the text manually.'));else alert('Clipboard unavailable. Select and copy the text manually.')}
+$('copygen').onclick=()=>{let p=$('product').value,b=$('benefit').value,o=$('offer').value,cta=$('cta').value;let c=`Meet ${p}. ${b?b+'. ':''}${o?'Available at '+o+'. ':''}${cta}! Check the product details and see if it is right for you. #ProductFinds #TikTokMadeMeBuyIt`;let h=`1. Looking for your next ${$('type').value.toLowerCase()} pick?\n2. Take a closer look at ${p}.\n3. Is this your next everyday essential?`; $('caption').textContent=c;$('hooks').textContent=h};
+$('copycaption').onclick=()=>copy($('caption').textContent);
+$('buildPrompts').onclick=()=>{let p=$('product').value,style=$('tone').value,b=$('benefit').value,offer=$('offer').value,headline=$('headline').value; $('imgPrompt').textContent=`Create a premium commercial product photograph of ${p}. Style: ${style}. Preserve the exact product shape, label, logo, packaging and colors from the reference image. Dramatic studio lighting, realistic material reflections, clean composition, high-end advertising photography, vertical 9:16. Do not invent product claims or alter brand text.`;$('vidPrompt').textContent=`Create a 20-second vertical 9:16 product advertisement using the supplied reference photo of ${p}. Keep the product identity, label, packaging and colors accurate.\n0–3s: cinematic opening, elegant light reveal; on-screen hook: "${headline}".\n3–8s: slow close-up and gentle camera orbit; show packaging details clearly.\n8–14s: premium lifestyle scene that suits ${$('type').value}; ${b?'feature only this verified point: '+b:'avoid unsupported performance claims'}.\n14–17s: hero product shot with clean negative space; ${offer?'show offer exactly: '+offer:'do not invent a price or discount'}.\n17–20s: end card with product name "${p}" and CTA "${$('cta').value}". Luxury commercial pacing, realistic lighting, smooth camera motion, readable typography, no extra logos, no misspelled text.`};
+$('copyPrompts').onclick=()=>copy($('vidPrompt').textContent);
+function paintFrame(t,seconds){let [w,h]=dims();let scale=1+0.07*(t/seconds),ox=(w*(scale-1))/2,oy=(h*(scale-1))/2;ctx.save();ctx.clearRect(0,0,w,h);let gr=ctx.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#211a0d');gr.addColorStop(1,'#050505');ctx.fillStyle=gr;ctx.fillRect(0,0,w,h);if(productImg){let iw=w*.72*scale,ih=h*.42*scale;ctx.drawImage(productImg,(w-iw)/2,(h*.28-oy)+(h*.42-ih)/2,iw,ih)}ctx.restore();ctx.strokeStyle='#c5a052';ctx.lineWidth=Math.max(2,w*.004);ctx.strokeRect(w*.035,h*.025,w*.93,h*.95);ctx.textAlign='center';ctx.fillStyle='#e8c878';ctx.font=`bold ${Math.round(w*.035)}px Arial`;ctx.fillText('EMCON AI STUDIO',w/2,h*.09);ctx.fillStyle='#fff';ctx.font=`bold ${Math.round(w*.055)}px Arial`;wrapText(ctx,$('headline').value.toUpperCase(),w/2,h*.19,w*.85,w*.065,2);ctx.fillStyle='#e5c16f';ctx.font=`bold ${Math.round(w*.04)}px Arial`;ctx.fillText($('product').value,w/2,h*.82);ctx.fillStyle='#eee';ctx.font=`${Math.round(w*.03)}px Arial`;ctx.fillText(t>seconds*.78?$('cta').value:$('subline').value,w/2,h*.89)}
+function animate(seconds,done){let start=null;function step(ts){if(!start)start=ts;let elapsed=(ts-start)/1000;paintFrame(Math.min(elapsed,seconds),seconds);if(elapsed<seconds)animFrame=requestAnimationFrame(step);else{cancelAnimationFrame(animFrame);done&&done()}}animFrame=requestAnimationFrame(step)}
+$('previewVideo').onclick=()=>{if(!productImg){$('videoStatus').textContent='Please upload a product photo first.';return}let s=+$('duration').value;$('videoStatus').textContent='Playing preview…';animate(s,()=>$('videoStatus').textContent='Preview complete.')};
+$('recordVideo').onclick=async()=>{if(!productImg){$('videoStatus').textContent='Please upload a product photo first.';return}if(!canvas.captureStream||!window.MediaRecorder){$('videoStatus').textContent='Video export is not supported by this browser. PNG export is available.';return}let s=+$('duration').value,stream=canvas.captureStream(30),mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm',chunks=[];let rec=new MediaRecorder(stream,{mimeType:mime});rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{let blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='emcon-product-showcase.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);$('videoStatus').textContent='WebM video exported. If TikTok does not accept it, convert it to MP4 using a trusted free converter.'};rec.start();$('videoStatus').textContent='Recording video… keep this page open.';animate(s,()=>{rec.stop();stream.getTracks().forEach(t=>t.stop())})};
+renderAd();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
