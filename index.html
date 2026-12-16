@@ -1,451 +1,3014 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090806">
-<title>EMCON AI Studio</title>
-<style>
-:root{--gold:#d4af37;--gold2:#f5dc8a;--bg:#090806;--panel:#17140f}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
-header{text-align:center;padding:22px;border-bottom:1px solid #40351e}
-.logo{font: bold 30px Georgia;letter-spacing:6px;color:var(--gold)}
-header p{font-size:11px;letter-spacing:2px;color:#b8aa86}
-main{max-width:900px;margin:auto;padding:15px}
-.section{background:var(--panel);border:1px solid #44391f;border-radius:15px;padding:16px;margin-bottom:15px}
-h2{font-size:14px;color:var(--gold2);margin:0 0 13px}
-label{display:block;font-size:12px;color:#d7c99f;margin:13px 0 6px}
-input,textarea{width:100%;padding:13px;background:#090806;color:white;border:1px solid #51452b;border-radius:9px;font-size:14px}
-textarea{min-height:65px;resize:vertical}
-button{padding:13px;border:0;border-radius:9px;font-weight:bold;cursor:pointer}
-.primary{background:linear-gradient(135deg,#f5dc8a,#c99b24);color:#171107}
-.secondary{background:#292319;color:#f5dc8a;border:1px solid #76602c}
-.upload{width:100%;padding:22px;background:#0d0b08;color:var(--gold2);border:1px dashed var(--gold)}
-.upload small{display:block;color:#aaa;margin-top:7px;font-weight:normal}
-#productFile{display:none}
-.preview{width:min(100%,390px);margin:auto;background:#050505;border-radius:10px;overflow:hidden}
-canvas{display:block;width:100%;height:auto}
-.templates,.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.actions{grid-template-columns:1fr 1fr}
-.template{background:#292319;color:#ddd;border:1px solid #594a2a}
-.template.active{border:2px solid var(--gold);color:var(--gold2)}
-.full{width:100%;margin-top:10px}
-.status,.hint{font-size:12px;color:#b9ad91;line-height:1.5;margin-top:10px;overflow-wrap:anywhere}
-.workspace{display:grid;grid-template-columns:1fr;gap:0}
-footer{text-align:center;color:#746c5b;padding:20px;font-size:11px}
-@media(min-width:720px){.workspace{grid-template-columns:1fr 1fr;gap:15px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#07070a">
+  <title>EMCON AI STUDIO — Luxury Product Commercial Maker</title>
+  <style>
+    :root {
+      --bg-deep: #060609;
+      --bg-panel: #0e0e13;
+      --bg-card: #15151d;
+      --bg-input: #0b0b10;
+      --border: rgba(212, 175, 55, 0.22);
+      --border-strong: rgba(230, 198, 101, 0.55);
+      --gold-dark: #9c761f;
+      --gold: #d4af37;
+      --gold-bright: #f5db82;
+      --text: #f6f2e9;
+      --text-muted: #9e9788;
+      --danger: #ff6b6b;
+      --danger-bg: rgba(255, 107, 107, 0.12);
+      --success: #5ce0a0;
+      --success-bg: rgba(92, 224, 160, 0.12);
+      --radius: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-deep);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 40%);
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6, 6, 9, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2b220d, #12100a);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.18);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+    }
+
+    .brand-text p {
+      margin: 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    button, .btn-link {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      border-color: var(--border-strong);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+      color: #0b0905;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.26);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: #1a1a24;
+      color: var(--gold-bright);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-danger {
+      background: rgba(255, 107, 107, 0.14);
+      color: #ff8e8e;
+      border: 1px solid rgba(255, 107, 107, 0.4);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Main Layout */
+    .workspace {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 12px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 920px) {
+      .workspace {
+        grid-template-columns: 420px 1fr;
+        align-items: start;
+        padding: 22px 20px 36px;
+        gap: 24px;
+      }
+
+      .stage-column {
+        position: sticky;
+        top: 76px;
+      }
+    }
+
+    /* Stage / Preview Card */
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .stage-wrapper {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      background: #040406;
+      border-radius: 12px;
+      padding: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .canvas-frame {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      width: 100%;
+      max-width: 340px;
+      max-height: 56vh;
+      margin: 0 auto;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #050507;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(212, 175, 55, 0.25);
+    }
+
+    @media (min-width: 920px) {
+      .canvas-frame {
+        max-width: 360px;
+        max-height: 640px;
+      }
+    }
+
+    #adCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* Non-recorded UI overlay badge */
+    .stage-hud {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      gap: 8px;
+    }
+
+    .hud-pill {
+      background: rgba(6, 6, 9, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      color: var(--gold-bright);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    /* Playback Bar */
+    .playback-controls {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .playback-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-play {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.08));
+      border: 1px solid var(--border-strong);
+      color: var(--gold-bright);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .timeline-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    input[type="range"].timeline-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #23232f;
+      outline: none;
+      margin: 4px 0;
+    }
+
+    input[type="range"].timeline-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      border: 2px solid #09090c;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+      cursor: pointer;
+    }
+
+    input[type="range"].timeline-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      border: 2px solid #09090c;
+      cursor: pointer;
+    }
+
+    .scene-pills {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .scene-jump-btn {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 6px 2px;
+      font-size: 10px;
+      font-weight: 600;
+      text-align: center;
+      min-height: 34px;
+      line-height: 1.2;
+    }
+
+    .scene-jump-btn.active {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      background: rgba(212, 175, 55, 0.14);
+    }
+
+    /* Tabs */
+    .controls-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 5px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 9px;
+      padding: 10px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(212, 175, 55, 0.1));
+      color: var(--gold-bright);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Form Controls */
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .field input[type="text"],
+    .field input[type="url"],
+    .field input[type="password"],
+    .field textarea,
+    .field select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      min-height: 46px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: var(--gold);
+    }
+
+    /* Upload Zone */
+    .upload-zone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 14px;
+      background: rgba(212, 175, 55, 0.04);
+      padding: 20px 14px;
+      text-align: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .upload-zone.dragover {
+      background: rgba(212, 175, 55, 0.12);
+      border-color: var(--gold-bright);
+    }
+
+    .upload-zone p {
+      margin: 6px 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .upload-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .photo-preview-row {
+      display: none;
+      margin-top: 14px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      align-items: center;
+      gap: 12px;
+    }
+
+    .photo-preview-row.visible {
+      display: flex;
+    }
+
+    .photo-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: #07070a;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+    }
+
+    .photo-meta {
+      flex: 1;
+      min-width: 0;
+      font-size: 12px;
+    }
+
+    .photo-meta strong {
+      display: block;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .photo-meta span {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    /* Messages */
+    .msg-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .msg-box.visible {
+      display: block;
+    }
+
+    .msg-error {
+      background: var(--danger-bg);
+      color: #ff9c9c;
+      border: 1px solid rgba(255, 107, 107, 0.35);
+    }
+
+    .msg-success {
+      background: var(--success-bg);
+      color: #8df0be;
+      border: 1px solid rgba(92, 224, 160, 0.35);
+    }
+
+    .msg-info {
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--gold-bright);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    /* Template Cards & Background Swatches */
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .template-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+      color: var(--text);
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .template-card strong {
+      font-size: 12px;
+      letter-spacing: 0.9px;
+      color: var(--gold-bright);
+    }
+
+    .template-card span {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .template-card.active {
+      border-color: var(--gold-bright);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.05));
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.2);
+    }
+
+    .bg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .bg-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .bg-swatch {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      min-height: 44px;
+      text-align: left;
+    }
+
+    .bg-swatch.active {
+      border-color: var(--gold-bright);
+      background: rgba(212, 175, 55, 0.13);
+    }
+
+    .swatch-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      flex-shrink: 0;
+    }
+
+    /* Export Panel */
+    .export-card {
+      background: linear-gradient(180deg, #13131b, #0c0c11);
+      border: 1px solid var(--border-strong);
+    }
+
+    .export-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 500px) {
+      .export-actions {
+        grid-template-columns: 1.35fr 1fr;
+      }
+    }
+
+    .progress-wrap {
+      display: none;
+      margin-top: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .progress-wrap.visible {
+      display: block;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #23232f;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-bright));
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--gold-bright);
+      font-weight: 700;
+      gap: 8px;
+    }
+
+    .export-ready-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(92, 224, 160, 0.08);
+      border: 1px solid rgba(92, 224, 160, 0.35);
+      gap: 10px;
+      flex-direction: column;
+    }
+
+    .export-ready-box.visible {
+      display: flex;
+    }
+
+    .hint-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+  </style>
 </head>
 <body>
-<header>
-<div class="logo">EMCON</div>
-<p>AI PRODUCT AD STUDIO · CREATE YOUR PRODUCT AD</p>
-</header>
 
-<main>
-<div class="workspace">
-<div>
-<section class="section">
-<h2>01 / UPLOAD PRODUCT PHOTO</h2>
-<button type="button" class="upload" id="pickPhoto">
-＋ SELECT PRODUCT PHOTO
-<small>JPG · JPEG · PNG · WEBP · Maximum 15 MB</small>
-</button>
-<input id="productFile" type="file" accept="image/*">
-<div class="status" id="photoStatus">No photo selected yet.</div>
-</section>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" stroke="#f5db82" stroke-width="1.8" fill="rgba(212,175,55,0.22)"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>EMCON AI STUDIO</h1>
+        <p>20s Luxury 9:16 Commercial Maker</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn-ghost" id="btnDemoProduct">Sample</button>
+      <button type="button" class="btn-ghost" id="btnResetAll">Reset</button>
+    </div>
+  </header>
 
-<section class="section">
-<h2>02 / ADVERTISEMENT DETAILS</h2>
-<label>Product name</label>
-<input id="productName" placeholder="Example: Enzo Scents">
+  <main class="workspace">
+    <!-- Left / Top Stage Column -->
+    <section class="stage-column">
+      <div class="card">
+        <div class="stage-wrapper">
+          <div class="canvas-frame">
+            <canvas id="adCanvas" width="1080" height="1920"></canvas>
+            <div class="stage-hud">
+              <span class="hud-pill" id="sceneBadge">Scene 1: Intro</span>
+              <span class="hud-pill" id="timeDisplay">00.0s / 20.0s</span>
+            </div>
+          </div>
+        </div>
 
-<label>Main headline</label>
-<input id="headline" placeholder="Your next favorite starts here">
+        <div class="playback-controls">
+          <div class="playback-row">
+            <button type="button" class="btn-play" id="btnPlayPause">
+              <span id="playIcon">▶</span>
+              <span id="playLabel">Play 20s Commercial</span>
+            </button>
+            <button type="button" class="btn-ghost" id="btnRestart" title="Restart timeline">↺ 0s</button>
+          </div>
 
-<label>Supporting line</label>
-<textarea id="support" placeholder="Write an attractive product description..."></textarea>
+          <div class="timeline-wrap">
+            <input type="range" id="timelineSlider" class="timeline-slider" min="0" max="20" step="0.05" value="0" aria-label="Commercial Timeline">
+            <div class="scene-pills">
+              <button type="button" class="scene-jump-btn active" data-time="0">S1<br>Intro</button>
+              <button type="button" class="scene-jump-btn" data-time="4">S2<br>Reveal</button>
+              <button type="button" class="scene-jump-btn" data-time="8">S3<br>Glow</button>
+              <button type="button" class="scene-jump-btn" data-time="12">S4<br>Offer</button>
+              <button type="button" class="scene-jump-btn" data-time="16">S5<br>CTA</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<label>Call to action</label>
-<input id="cta" value="SHOP NOW">
+    <!-- Right / Bottom Editing & Export Column -->
+    <section class="controls-column">
 
-<label>Choose design</label>
-<div class="templates">
-<button class="template active" data-template="gold">GOLD</button>
-<button class="template" data-template="spot">SPOTLIGHT</button>
-<button class="template" data-template="studio">STUDIO</button>
-</div>
-</section>
+      <!-- Navigation Tabs -->
+      <nav class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="photo">1. Photo</button>
+        <button type="button" class="tab-btn" data-tab="copy">2. Text</button>
+        <button type="button" class="tab-btn" data-tab="style">3. Style</button>
+        <button type="button" class="tab-btn" data-tab="ai">4. AI BG</button>
+      </nav>
 
-<section class="section">
-<h2>03 / AI BACKGROUND (OPTIONAL)</h2>
-<label>Background prompt</label>
-<textarea id="scene" placeholder="Luxury black marble background with elegant golden lights"></textarea>
-<label>Cloudflare Worker URL</label>
-<input id="workerUrl" placeholder="Your deployed Worker URL">
-<button class="primary full" id="generateBg">GENERATE BACKGROUND</button>
-<div class="status" id="aiStatus">Requires your own working image-generation Worker.</div>
-</section>
-</div>
+      <!-- Tab 1: Photo Upload -->
+      <div class="card tab-panel active" id="tab-photo">
+        <h2 class="section-title">Product Photo Upload</h2>
 
-<div>
-<section class="section">
-<h2>04 / LIVE ANIMATED PREVIEW</h2>
-<div class="preview">
-<canvas id="adCanvas" width="1080" height="1920"></canvas>
-</div>
-<p class="hint">Vertical 9:16 advertisement. No watermark on the exported ad.</p>
-<div class="actions">
-<button class="primary" id="downloadPng">DOWNLOAD PNG</button>
-<button class="secondary" id="downloadVideo">EXPORT 20 SEC VIDEO</button>
-</div>
-<div class="status" id="exportStatus"></div>
-</section>
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="fileInput" accept="image/jpeg,image/jpg,image/png,image/webp" hidden>
+          <strong style="color: var(--gold-bright); font-size: 14px;">Tap to Upload Product Photo</strong>
+          <p>Supports JPG, JPEG, PNG, WEBP • Max 15 MB • Android Gallery Ready</p>
+          <div class="upload-btn-row">
+            <button type="button" class="btn-gold" id="btnChoosePhoto" style="min-height: 44px; padding: 10px 16px;">Choose Photo</button>
+            <button type="button" class="btn-secondary" id="btnLoadSample" style="min-height: 44px; padding: 10px 14px; font-size: 13px;">Use Sample Bottle</button>
+          </div>
+        </div>
 
-<section class="section">
-<h2>05 / ANIMATION</h2>
-<button class="secondary full" id="toggleMotion">PAUSE ANIMATION</button>
-<p class="hint">Animated product movement, golden light effects, headline and CTA.</p>
-</section>
-</div>
-</div>
-</main>
-<footer>EMCON AI STUDIO</footer>
+        <div class="msg-box msg-error" id="uploadError"></div>
+        <div class="msg-box msg-success" id="uploadSuccess"></div>
 
-<script>
-(()=>{
-"use strict";
-const $=id=>document.getElementById(id);
-const canvas=$("adCanvas");
-const ctx=canvas.getContext("2d");
-const W=1080,H=1920;
-let product=null,bg=null,template="gold";
-let motion=true,recording=false,previewStart=performance.now();
+        <div class="photo-preview-row" id="photoPreviewRow">
+          <img id="photoThumb" class="photo-thumb" alt="Uploaded product thumbnail">
+          <div class="photo-meta">
+            <strong id="photoNameLabel">product.png</strong>
+            <span id="photoMeta">1080 × 1080</span>
+          </div>
+          <button type="button" class="btn-danger" id="btnClearPhoto" style="min-height: 36px; padding: 6px 10px; font-size: 12px;">Remove</button>
+        </div>
 
-function status(id,message){$(id).textContent=message}
+        <div class="field" style="margin-top: 14px;">
+          <label for="productFrameSelect">Product Framing Presentation</label>
+          <select id="productFrameSelect">
+            <option value="auto">Auto Smart Frame (Recommended)</option>
+            <option value="clean">Floating Clean (Best for Transparent PNG)</option>
+            <option value="framed">Luxury Beveled Card (Best for Full Photos)</option>
+          </select>
+        </div>
+      </div>
 
-function loadPhoto(file){
-return new Promise((resolve,reject)=>{
-const reader=new FileReader();
-reader.onerror=()=>reject(Error("Cannot read the selected file."));
-reader.onload=async()=>{
-const data=reader.result;
-if(!data){reject(Error("Empty image file."));return}
-const img=new Image();
-img.onload=()=>resolve(img);
-img.onerror=async()=>{
-try{
-if(window.createImageBitmap){
-const bitmap=await createImageBitmap(file);
-const converted=document.createElement("canvas");
-converted.width=bitmap.width;
-converted.height=bitmap.height;
-converted.getContext("2d").drawImage(bitmap,0,0);
-const fallback=new Image();
-fallback.onload=()=>resolve(fallback);
-fallback.onerror=()=>reject(Error("This image format cannot be opened."));
-fallback.src=converted.toDataURL("image/png");
-}else reject(Error("Please try another JPG or PNG photo."));
-}catch(e){reject(Error("Image decoding failed. Try another photo."))}
-};
-img.src=data;
-};
-reader.readAsDataURL(file);
-});
-}
+      <!-- Tab 2: Copy & CTA -->
+      <div class="card tab-panel" id="tab-copy">
+        <h2 class="section-title">Commercial Copy & Offer</h2>
 
-$("pickPhoto").addEventListener("click",()=>{
-$("productFile").value="";
-$("productFile").click();
-});
+        <div class="field">
+          <label for="inputProductName">Product Name</label>
+          <input type="text" id="inputProductName" maxlength="48" value="AURA ELIXIR NO. 5">
+        </div>
 
-$("productFile").addEventListener("change",async event=>{
-const file=event.target.files&&event.target.files[0];
-if(!file)return;
-status("photoStatus","Opening your photo...");
-if(file.size>15*1024*1024){
-status("photoStatus","Photo is larger than 15 MB.");return;
-}
-if(file.type&&!file.type.startsWith("image/")){
-status("photoStatus","Please select an image file.");return;
-}
-try{
-const loaded=await loadPhoto(file);
-if(!loaded.naturalWidth&&!loaded.width)throw Error("Invalid image.");
-product=loaded;
-refresh();
-status("photoStatus","✓ Product photo uploaded successfully!");
-}catch(error){
-status("photoStatus","Upload error: "+error.message);
-}
-event.target.value="";
-});
+        <div class="field">
+          <label for="inputHeadline">Main Headline</label>
+          <input type="text" id="inputHeadline" maxlength="70" value="CRAFTED FOR PURE RADIANCE">
+        </div>
 
-function wrap(text,max,font){
-ctx.font=font;
-const lines=[];
-let line="";
-String(text||"").split(/\s+/).forEach(word=>{
-const test=line?line+" "+word:word;
-if(ctx.measureText(test).width>max&&line){
-lines.push(line);line=word;
-}else line=test;
-});
-if(line)lines.push(line);
-return lines;
-}
+        <div class="field">
+          <label for="inputDescription">Supporting Description</label>
+          <textarea id="inputDescription" maxlength="160">Ultra-refined golden botanical essence sealed in a hand-finished crystal flacon for timeless allure.</textarea>
+        </div>
 
-function drawText(text,x,y,max,font,color,lineHeight,alpha=1){
-ctx.save();
-ctx.globalAlpha=alpha;
-ctx.font=font;
-ctx.fillStyle=color;
-ctx.textAlign="center";
-ctx.textBaseline="middle";
-wrap(text,max,font).forEach((line,i)=>{
-ctx.fillText(line,x,y+i*lineHeight,max);
-});
-ctx.restore();
-}
+        <div class="field">
+          <label for="inputOffer">Promotional Offer</label>
+          <input type="text" id="inputOffer" maxlength="54" value="LIMITED EDITION • 20% OFF TODAY">
+        </div>
 
-function drawBackground(t){
-if(bg){
-const s=Math.max(W/bg.width,H/bg.height);
-const sw=W/s,sh=H/s;
-ctx.drawImage(bg,(bg.width-sw)/2,(bg.height-sh)/2,sw,sh,0,0,W,H);
-ctx.fillStyle="rgba(0,0,0,.32)";
-ctx.fillRect(0,0,W,H);
-return;
-}
-const g=ctx.createLinearGradient(
-Math.sin(t*.3)*W,0,W,Math.cos(t*.2)*H
-);
-if(template==="spot"){
-g.addColorStop(0,"#050505");
-g.addColorStop(.48,"#45300d");
-g.addColorStop(1,"#050505");
-}else if(template==="studio"){
-g.addColorStop(0,"#342b1a");
-g.addColorStop(.5,"#11100d");
-g.addColorStop(1,"#050505");
-}else{
-g.addColorStop(0,"#241b0c");
-g.addColorStop(.5,"#090806");
-g.addColorStop(1,"#050505");
-}
-ctx.fillStyle=g;
-ctx.fillRect(0,0,W,H);
-}
+        <div class="field">
+          <label for="inputCta">CTA Button Text</label>
+          <input type="text" id="inputCta" maxlength="26" value="SHOP NOW">
+        </div>
+      </div>
 
-function render(t){
-ctx.clearRect(0,0,W,H);
-drawBackground(t);
+      <!-- Tab 3: Templates, Animation Style & Background -->
+      <div class="card tab-panel" id="tab-style">
+        <h2 class="section-title">Template & Visual Style</h2>
 
-for(let i=0;i<5;i++){
-const x=W/2+Math.sin(t*.55+i*1.5)*440;
-const y=350+i*320+Math.cos(t*.7+i)*100;
-const glow=ctx.createRadialGradient(x,y,2,x,y,270);
-glow.addColorStop(0,"rgba(242,214,117,.22)");
-glow.addColorStop(1,"rgba(212,175,55,0)");
-ctx.fillStyle=glow;
-ctx.fillRect(x-270,y-270,540,540);
-}
+        <div class="field">
+          <label>Luxury Template</label>
+          <div class="template-grid">
+            <button type="button" class="template-card active" data-template="GOLD">
+              <strong>GOLD</strong>
+              <span>24K Opulent</span>
+            </button>
+            <button type="button" class="template-card" data-template="SPOTLIGHT">
+              <strong>SPOTLIGHT</strong>
+              <span>Stage Beam</span>
+            </button>
+            <button type="button" class="template-card" data-template="STUDIO">
+              <strong>STUDIO</strong>
+              <span>Modern Plinth</span>
+            </button>
+          </div>
+        </div>
 
-ctx.strokeStyle="rgba(212,175,55,.85)";
-ctx.lineWidth=4;
-ctx.strokeRect(48,48,W-96,H-96);
+        <div class="field">
+          <label for="selectAnimation">Animation Style (2.5D Choreography)</label>
+          <select id="selectAnimation">
+            <option value="cinematic">Cinematic Gold (Balanced Luxury)</option>
+            <option value="orbit">Dynamic Orbit (Expressive 2.5D Tilt)</option>
+            <option value="minimal">Minimal Elegance (Slow Editorial)</option>
+            <option value="bold">Bold Impact (High Contrast & Energy)</option>
+          </select>
+        </div>
 
-const headline=$("headline").value.trim()||"MAKE IT UNFORGETTABLE";
-const fade=Math.min(1,Math.max(0,t*1.5));
-drawText(headline,W/2,280+(1-fade)*45,920,"bold 72px Georgia","#fff0c5",88,fade);
+        <div class="field">
+          <label>Background Atmosphere</label>
+          <div class="bg-grid">
+            <button type="button" class="bg-swatch active" data-bg="obsidian">
+              <span class="swatch-dot" style="background: radial-gradient(circle, #382c10, #050507);"></span>
+              <span>Obsidian</span>
+            </button>
+            <button type="button" class="bg-swatch" data-bg="champagne">
+              <span class="swatch-dot" style="background: radial-gradient(circle, #5e4219, #0d0905);"></span>
+              <span>Champagne</span>
+            </button>
+            <button type="button" class="bg-swatch" data-bg="velvet">
+              <span class="swatch-dot" style="background: radial-gradient(circle, #252e42, #07090e);"></span>
+              <span>Velvet Noir</span>
+            </button>
+            <button type="button" class="bg-swatch" data-bg="crimson">
+              <span class="swatch-dot" style="background: radial-gradient(circle, #4f1823, #0b0406);"></span>
+              <span>Crimson</span>
+            </button>
+            <button type="button" class="bg-swatch" data-bg="custom" id="btnBgCustomSwatch">
+              <span class="swatch-dot" style="background: linear-gradient(135deg, #d4af37, #1c1c28);"></span>
+              <span>AI Custom</span>
+            </button>
+          </div>
+        </div>
+      </div>
 
-if(product){
-const zoom=1+Math.sin(t*1.2)*.035;
-const offset=Math.sin(t*1.5)*24;
-const scale=Math.min(790*zoom/product.naturalWidth,850*zoom/product.naturalHeight);
-const pw=product.naturalWidth*scale;
-const ph=product.naturalHeight*scale;
-ctx.save();
-ctx.shadowColor="rgba(0,0,0,.7)";
-ctx.shadowBlur=60;
-ctx.drawImage(product,(W-pw)/2,(H-ph)/2+55+offset,pw,ph);
-ctx.restore();
-}else{
-drawText("YOUR PRODUCT PHOTO",W/2,980,900,"bold 38px Arial","#b9a77b",48);
-}
+      <!-- Tab 4: Optional AI Background -->
+      <div class="card tab-panel" id="tab-ai">
+        <h2 class="section-title">Optional AI Background</h2>
+        <p class="hint-note" style="margin-top: 0; margin-bottom: 12px;">
+          Connect your own image generation API endpoint (POST JSON) to generate a custom backdrop. Normal templates work completely without any API.
+        </p>
 
-const name=$("productName").value.trim();
-const support=$("support").value.trim();
-if(name)drawText(name,W/2,1460,920,"bold 54px Georgia","#e4bd50",65);
-if(support)drawText(support,W/2,1555,850,"32px Arial","#f1ead8",45);
+        <div class="field">
+          <label for="inputAiEndpoint">API Endpoint URL</label>
+          <input type="url" id="inputAiEndpoint" placeholder="https://your-api-proxy.example.com/generate">
+        </div>
 
-const ctaFade=Math.min(1,Math.max(0,(t-.8)*2));
-const pulse=1+Math.sin(t*3)*.025;
-ctx.save();
-ctx.globalAlpha=ctaFade;
-ctx.translate(W/2,1740);
-ctx.scale(pulse,pulse);
-ctx.fillStyle="#d4af37";
-ctx.beginPath();
-ctx.roundRect(-310,-58,620,116,20);
-ctx.fill();
-ctx.fillStyle="#100d07";
-ctx.font="bold 40px Arial";
-ctx.textAlign="center";
-ctx.textBaseline="middle";
-ctx.fillText(($("cta").value||"SHOP NOW").toUpperCase(),0,0);
-ctx.restore();
-}
+        <div class="field">
+          <label for="inputAiKey">Bearer API Key (Optional)</label>
+          <input type="password" id="inputAiKey" placeholder="Optional authorization token">
+        </div>
 
-function refresh(){
-render(motion?(performance.now()-previewStart)/1000:0);
-}
+        <div class="field">
+          <label for="inputAiPrompt">Background Prompt</label>
+          <textarea id="inputAiPrompt" placeholder="e.g., Dark black marble luxury podium with warm golden volumetric lighting, moody studio photography, 9:16 vertical">Dark obsidian marble luxury studio backdrop, soft golden volumetric light beams, ultra clean commercial photography</textarea>
+        </div>
 
-function animate(){
-if(!recording){
-render(motion?(performance.now()-previewStart)/1000:0);
-}
-requestAnimationFrame(animate);
-}
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn-gold" id="btnGenerateAiBg" style="flex: 1; min-height: 44px;">Generate AI Background</button>
+          <button type="button" class="btn-ghost" id="btnClearAiBg" style="min-height: 44px;">Clear AI BG</button>
+        </div>
 
-$("toggleMotion").onclick=()=>{
-motion=!motion;
-$("toggleMotion").textContent=motion?"PAUSE ANIMATION":"PLAY ANIMATION";
-if(motion)previewStart=performance.now();
-refresh();
-};
+        <div class="msg-box" id="aiStatus"></div>
+      </div>
 
-["productName","headline","support","cta"].forEach(id=>{
-$(id).addEventListener("input",refresh);
-});
+      <!-- Always Accessible Export Card -->
+      <div class="card export-card">
+        <h2 class="section-title">
+          <span>Export 1080×1920 Commercial</span>
+          <span style="font-size: 11px; color: var(--text-muted); font-weight: 500; text-transform: none;">Zero Watermark</span>
+        </h2>
 
-document.querySelectorAll(".template").forEach(button=>{
-button.onclick=()=>{
-document.querySelectorAll(".template").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-template=button.dataset.template;
-refresh();
-};
-});
+        <div class="export-actions">
+          <button type="button" class="btn-gold" id="btnExportVideo">
+            <span>🎬</span>
+            <span>Export 20s Video</span>
+          </button>
+          <button type="button" class="btn-secondary" id="btnExportPng">
+            <span>🖼️</span>
+            <span>Export PNG</span>
+          </button>
+        </div>
 
-$("downloadPng").onclick=()=>{
-canvas.toBlob(blob=>{
-if(!blob){status("exportStatus","PNG export failed.");return}
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;
-a.download="emcon-product-ad.png";
-a.click();
-setTimeout(()=>URL.revokeObjectURL(url),3000);
-status("exportStatus","PNG download started.");
-},"image/png");
-};
+        <div class="progress-wrap" id="exportProgressWrap">
+          <div class="progress-row">
+            <span id="exportProgressText">Recording 0.0s / 20.0s (0%)</span>
+            <button type="button" class="btn-danger" id="btnCancelExport" style="min-height: 30px; padding: 4px 10px; font-size: 11px;">Cancel</button>
+          </div>
+          <div class="progress-track">
+            <div class="progress-bar" id="exportProgressBar"></div>
+          </div>
+          <p class="hint-note" style="margin: 4px 0 0;">Keep this tab active for 20 seconds while recording all 5 scenes cleanly.</p>
+        </div>
 
-$("downloadVideo").onclick=()=>{
-if(recording)return;
-if(!canvas.captureStream||!window.MediaRecorder){
-status("exportStatus","Video recording is not supported in this browser.");
-return;
-}
-const formats=[
-"video/mp4;codecs=avc1",
-"video/webm;codecs=vp9",
-"video/webm"
-];
-const mime=formats.find(type=>MediaRecorder.isTypeSupported(type));
-if(!mime){
-status("exportStatus","No supported recording format found.");
-return;
-}
-let stream,recorder;
-try{
-stream=canvas.captureStream(30);
-recorder=new MediaRecorder(stream,{mimeType:mime});
-}catch(error){
-status("exportStatus","Could not start video recording.");
-return;
-}
-recording=true;
-const chunks=[];
-recorder.ondataavailable=e=>{
-if(e.data&&e.data.size)chunks.push(e.data);
-};
-recorder.onerror=()=>{
-recording=false;
-stream.getTracks().forEach(track=>track.stop());
-status("exportStatus","Video recording failed.");
-};
-recorder.onstop=()=>{
-recording=false;
-stream.getTracks().forEach(track=>track.stop());
-const blob=new Blob(chunks,{type:mime});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;
-a.download=mime.includes("mp4")?"emcon-product-ad.mp4":"emcon-product-ad.webm";
-a.click();
-setTimeout(()=>URL.revokeObjectURL(url),3000);
-status("exportStatus","✓ 20-second video download started.");
-};
-status("exportStatus","Recording 20-second video. Please wait...");
-recorder.start();
-const start=performance.now();
-function recordFrame(now){
-const elapsed=(now-start)/1000;
-render(elapsed);
-if(now-start<20000){
-requestAnimationFrame(recordFrame);
-}else{
-recorder.stop();
-}
-}
-requestAnimationFrame(recordFrame);
-};
+        <div class="msg-box" id="exportStatus"></div>
 
-$("generateBg").onclick=async()=>{
-const url=$("workerUrl").value.trim();
-const prompt=$("scene").value.trim();
-if(!url||!prompt){
-status("aiStatus","Enter a Worker URL and background prompt first.");
-return;
-}
-const button=$("generateBg");
-button.disabled=true;
-status("aiStatus","Generating background...");
-try{
-const response=await fetch(url,{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({prompt})
-});
-if(!response.ok)throw Error("Worker returned "+response.status);
-const blob=await response.blob();
-const data=await new Promise((resolve,reject)=>{
-const reader=new FileReader();
-reader.onload=()=>resolve(reader.result);
-reader.onerror=reject;
-reader.readAsDataURL(blob);
-});
-const image=new Image();
-await new Promise((resolve,reject)=>{
-image.onload=resolve;
-image.onerror=reject;
-image.src=data;
-});
-bg=image;
-refresh();
-status("aiStatus","Background generated successfully.");
-}catch(error){
-status("aiStatus","Background generation failed: "+error.message);
-}finally{
-button.disabled=false;
-}
-};
+        <div class="export-ready-box" id="exportReadyBox">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+            <strong style="color: var(--success); font-size: 13px;">✓ 20-Second Commercial Ready</strong>
+            <span id="exportFileInfo" style="font-size: 11px; color: var(--text-muted);"></span>
+          </div>
+          <a id="exportDownloadLink" class="btn-gold btn-link" download="luxury-commercial-20s.webm" href="#">Download 20s Video File</a>
+        </div>
+      </div>
 
-animate();
-})();
-</script>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ============================================================
+      // 1. STATE & CONSTANTS
+      // ============================================================
+      const DURATION = 20.0;
+      const CANVAS_W = 1080;
+      const CANVAS_H = 1920;
+
+      const state = {
+        productCanvas: null,
+        reflectionCanvas: null,
+        productHasAlpha: false,
+        productFileName: '',
+        frameMode: 'auto',
+
+        productName: 'AURA ELIXIR NO. 5',
+        headline: 'CRAFTED FOR PURE RADIANCE',
+        description: 'Ultra-refined golden botanical essence sealed in a hand-finished crystal flacon for timeless allure.',
+        offer: 'LIMITED EDITION • 20% OFF TODAY',
+        cta: 'SHOP NOW',
+
+        template: 'GOLD',
+        animationStyle: 'cinematic',
+        bgPreset: 'obsidian',
+        aiBgImage: null,
+
+        currentTime: 0,
+        isPlaying: false,
+        isExporting: false,
+        playRafId: null,
+        lastFrameStamp: 0,
+
+        exportAbort: false,
+        exportRafId: null,
+        exportTimeoutId: null,
+        exportRecorder: null,
+        exportStream: null,
+        lastVideoUrl: null
+      };
+
+      // ============================================================
+      // 2. DOM REFERENCES
+      // ============================================================
+      const el = {
+        canvas: document.getElementById('adCanvas'),
+        sceneBadge: document.getElementById('sceneBadge'),
+        timeDisplay: document.getElementById('timeDisplay'),
+        btnPlayPause: document.getElementById('btnPlayPause'),
+        playIcon: document.getElementById('playIcon'),
+        playLabel: document.getElementById('playLabel'),
+        btnRestart: document.getElementById('btnRestart'),
+        timelineSlider: document.getElementById('timelineSlider'),
+
+        btnDemoProduct: document.getElementById('btnDemoProduct'),
+        btnResetAll: document.getElementById('btnResetAll'),
+
+        uploadZone: document.getElementById('uploadZone'),
+        fileInput: document.getElementById('fileInput'),
+        btnChoosePhoto: document.getElementById('btnChoosePhoto'),
+        btnLoadSample: document.getElementById('btnLoadSample'),
+        btnClearPhoto: document.getElementById('btnClearPhoto'),
+        uploadError: document.getElementById('uploadError'),
+        uploadSuccess: document.getElementById('uploadSuccess'),
+        photoPreviewRow: document.getElementById('photoPreviewRow'),
+        photoThumb: document.getElementById('photoThumb'),
+        photoNameLabel: document.getElementById('photoNameLabel'),
+        photoMeta: document.getElementById('photoMeta'),
+        productFrameSelect: document.getElementById('productFrameSelect'),
+
+        inputProductName: document.getElementById('inputProductName'),
+        inputHeadline: document.getElementById('inputHeadline'),
+        inputDescription: document.getElementById('inputDescription'),
+        inputOffer: document.getElementById('inputOffer'),
+        inputCta: document.getElementById('inputCta'),
+
+        selectAnimation: document.getElementById('selectAnimation'),
+        btnBgCustomSwatch: document.getElementById('btnBgCustomSwatch'),
+
+        inputAiEndpoint: document.getElementById('inputAiEndpoint'),
+        inputAiKey: document.getElementById('inputAiKey'),
+        inputAiPrompt: document.getElementById('inputAiPrompt'),
+        btnGenerateAiBg: document.getElementById('btnGenerateAiBg'),
+        btnClearAiBg: document.getElementById('btnClearAiBg'),
+        aiStatus: document.getElementById('aiStatus'),
+
+        btnExportVideo: document.getElementById('btnExportVideo'),
+        btnCancelExport: document.getElementById('btnCancelExport'),
+        btnExportPng: document.getElementById('btnExportPng'),
+        exportProgressWrap: document.getElementById('exportProgressWrap'),
+        exportProgressBar: document.getElementById('exportProgressBar'),
+        exportProgressText: document.getElementById('exportProgressText'),
+        exportStatus: document.getElementById('exportStatus'),
+        exportReadyBox: document.getElementById('exportReadyBox'),
+        exportDownloadLink: document.getElementById('exportDownloadLink'),
+        exportFileInfo: document.getElementById('exportFileInfo')
+      };
+
+      const ctx = el.canvas.getContext('2d', { alpha: false });
+
+      // ============================================================
+      // 3. PRECOMPUTED SPRITES & BACKGROUND CACHE (MOBILE GPU FAST)
+      // ============================================================
+      const sprites = {};
+      const bgCacheCanvas = document.createElement('canvas');
+      bgCacheCanvas.width = CANVAS_W;
+      bgCacheCanvas.height = CANVAS_H;
+      const bgCacheCtx = bgCacheCanvas.getContext('2d', { alpha: false });
+
+      function buildSprites() {
+        // Warm gold radial glow
+        sprites.glowGold = makeRadialSprite(256, [
+          [0, 'rgba(255, 232, 150, 0.95)'],
+          [0.3, 'rgba(212, 175, 55, 0.48)'],
+          [0.65, 'rgba(156, 118, 31, 0.12)'],
+          [1, 'rgba(0, 0, 0, 0)']
+        ]);
+
+        // Soft cream spotlight glow
+        sprites.glowWhite = makeRadialSprite(256, [
+          [0, 'rgba(255, 250, 235, 0.92)'],
+          [0.35, 'rgba(245, 219, 130, 0.35)'],
+          [1, 'rgba(0, 0, 0, 0)']
+        ]);
+
+        // Bokeh disc
+        const b = document.createElement('canvas');
+        b.width = 128;
+        b.height = 128;
+        const bCtx = b.getContext('2d');
+        const bg = bCtx.createRadialGradient(64, 64, 8, 64, 64, 60);
+        bg.addColorStop(0, 'rgba(255, 240, 179, 0.28)');
+        bg.addColorStop(0.74, 'rgba(212, 175, 55, 0.36)');
+        bg.addColorStop(0.88, 'rgba(255, 230, 150, 0.55)');
+        bg.addColorStop(1, 'rgba(212, 175, 55, 0)');
+        bCtx.fillStyle = bg;
+        bCtx.beginPath();
+        bCtx.arc(64, 64, 60, 0, Math.PI * 2);
+        bCtx.fill();
+        sprites.bokeh = b;
+
+        // Angled specular sheen strip
+        const s = document.createElement('canvas');
+        s.width = 360;
+        s.height = 64;
+        const sCtx = s.getContext('2d');
+        const sg = sCtx.createLinearGradient(0, 0, 360, 0);
+        sg.addColorStop(0, 'rgba(255,255,255,0)');
+        sg.addColorStop(0.38, 'rgba(255,235,170,0.08)');
+        sg.addColorStop(0.5, 'rgba(255,250,225,0.65)');
+        sg.addColorStop(0.62, 'rgba(255,235,170,0.08)');
+        sg.addColorStop(1, 'rgba(255,255,255,0)');
+        sCtx.fillStyle = sg;
+        sCtx.fillRect(0, 0, 360, 64);
+        sprites.sheen = s;
+      }
+
+      function makeRadialSprite(size, stops) {
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const gCtx = c.getContext('2d');
+        const half = size / 2;
+        const grad = gCtx.createRadialGradient(half, half, 0, half, half, half);
+        for (const [offset, color] of stops) {
+          grad.addColorStop(offset, color);
+        }
+        gCtx.fillStyle = grad;
+        gCtx.fillRect(0, 0, size, size);
+        return c;
+      }
+
+      // Deterministic seeded particle bank
+      const particles = Array.from({ length: 62 }, (_, i) => {
+        const seed = (i * 9301 + 49297) % 233280;
+        const r1 = seed / 233280;
+        const r2 = ((i * 4391 + 17389) % 233280) / 233280;
+        const r3 = ((i * 7919 + 8191) % 233280) / 233280;
+        const r4 = ((i * 2713 + 6113) % 233280) / 233280;
+        const isBokeh = i >= 48;
+        return {
+          x: r1 * CANVAS_W,
+          y: r2 * CANVAS_H,
+          size: isBokeh ? (46 + r3 * 84) : (3 + r3 * 8),
+          speedY: isBokeh ? (24 + r4 * 36) : (16 + r4 * 42),
+          swayAmp: isBokeh ? (18 + r2 * 24) : (8 + r1 * 18),
+          swayFreq: 0.45 + r3 * 0.85,
+          phase: r4 * Math.PI * 2,
+          alpha: isBokeh ? (0.14 + r3 * 0.2) : (0.28 + r3 * 0.65),
+          isBokeh
+        };
+      });
+
+      function rebuildBackgroundCache() {
+        const g = bgCacheCtx;
+        g.clearRect(0, 0, CANVAS_W, CANVAS_H);
+
+        const palettes = {
+          obsidian: ['#040406', '#141008', '#060609', 'rgba(212, 175, 55, 0.14)'],
+          champagne: ['#0a0704', '#261a0b', '#070503', 'rgba(235, 195, 100, 0.18)'],
+          velvet: ['#05070c', '#131a28', '#05060a', 'rgba(180, 196, 230, 0.14)'],
+          crimson: ['#0b0406', '#260b12', '#060304', 'rgba(220, 130, 115, 0.16)']
+        };
+
+        if (state.bgPreset === 'custom' && state.aiBgImage) {
+          // Draw AI image aspect-cover
+          const img = state.aiBgImage;
+          const iw = img.naturalWidth || img.width;
+          const ih = img.naturalHeight || img.height;
+          const scale = Math.max(CANVAS_W / iw, CANVAS_H / ih);
+          const dw = iw * scale;
+          const dh = ih * scale;
+          g.drawImage(img, (CANVAS_W - dw) / 2, (CANVAS_H - dh) / 2, dw, dh);
+
+          // Luxury dark grading overlay so product & gold text always read crisply
+          const overlay = g.createLinearGradient(0, 0, 0, CANVAS_H);
+          overlay.addColorStop(0, 'rgba(6, 6, 9, 0.68)');
+          overlay.addColorStop(0.45, 'rgba(6, 6, 9, 0.34)');
+          overlay.addColorStop(0.8, 'rgba(6, 6, 9, 0.65)');
+          overlay.addColorStop(1, 'rgba(4, 4, 7, 0.85)');
+          g.fillStyle = overlay;
+          g.fillRect(0, 0, CANVAS_W, CANVAS_H);
+        } else {
+          const pal = palettes[state.bgPreset] || palettes.obsidian;
+          const lin = g.createLinearGradient(0, 0, 0, CANVAS_H);
+          lin.addColorStop(0, pal[0]);
+          lin.addColorStop(0.48, pal[1]);
+          lin.addColorStop(1, pal[2]);
+          g.fillStyle = lin;
+          g.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+          const rad = g.createRadialGradient(540, 860, 40, 540, 860, 760);
+          rad.addColorStop(0, pal[3]);
+          rad.addColorStop(1, 'rgba(0,0,0,0)');
+          g.fillStyle = rad;
+          g.fillRect(0, 0, CANVAS_W, CANVAS_H);
+        }
+
+        // Subtle studio floor gradient at bottom third
+        const floorGrad = g.createLinearGradient(0, 1220, 0, CANVAS_H);
+        floorGrad.addColorStop(0, 'rgba(0,0,0,0)');
+        floorGrad.addColorStop(0.25, 'rgba(8,8,12,0.45)');
+        floorGrad.addColorStop(1, 'rgba(3,3,5,0.88)');
+        g.fillStyle = floorGrad;
+        g.fillRect(0, 1220, CANVAS_W, CANVAS_H - 1220);
+
+        // Template-specific baked floor horizon
+        if (state.template === 'STUDIO') {
+          g.strokeStyle = 'rgba(212, 175, 55, 0.16)';
+          g.lineWidth = 2;
+          g.beginPath();
+          g.moveTo(110, 1280);
+          g.lineTo(970, 1280);
+          g.stroke();
+        }
+      }
+
+      // ============================================================
+      // 4. MATH & DRAWING HELPERS
+      // ============================================================
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeOutCubic = (t) => 1 - Math.pow(1 - clamp01(t), 3);
+      const easeInOutCubic = (t) => {
+        const x = clamp01(t);
+        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      };
+      const smoothstep = (edge0, edge1, x) => {
+        const t = clamp01((x - edge0) / (edge1 - edge0));
+        return t * t * (3 - 2 * t);
+      };
+
+      function sceneEnvelope(t, start, end, fade = 0.75) {
+        const fadeIn = smoothstep(start - fade * 0.5, start + fade * 0.65, t);
+        const fadeOut = 1 - smoothstep(end - fade * 0.65, end + fade * 0.5, t);
+        return fadeIn * fadeOut;
+      }
+
+      function pathRoundRect(c, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        c.beginPath();
+        c.moveTo(x + rad, y);
+        c.lineTo(x + w - rad, y);
+        c.arcTo(x + w, y, x + w, y + rad, rad);
+        c.lineTo(x + w, y + h - rad);
+        c.arcTo(x + w, y + h, x + w - rad, y + h, rad);
+        c.lineTo(x + rad, y + h);
+        c.arcTo(x, y + h, x, y + h - rad, rad);
+        c.lineTo(x, y + rad);
+        c.arcTo(x, y, x + rad, y, rad);
+        c.closePath();
+      }
+
+      function drawTrackedText(c, text, cx, y, spacing = 4) {
+        const str = String(text || '');
+        if (!str) return;
+        let totalW = 0;
+        const widths = [];
+        for (let i = 0; i < str.length; i++) {
+          const w = c.measureText(str[i]).width;
+          widths.push(w);
+          totalW += w + (i < str.length - 1 ? spacing : 0);
+        }
+        let cursor = cx - totalW / 2;
+        c.textAlign = 'left';
+        for (let i = 0; i < str.length; i++) {
+          c.fillText(str[i], cursor, y);
+          cursor += widths[i] + spacing;
+        }
+        c.textAlign = 'center';
+      }
+
+      function wrapLines(c, text, maxWidth, maxLines = 4) {
+        const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+        if (!words.length) return [];
+        const lines = [];
+        let current = words[0];
+        for (let i = 1; i < words.length; i++) {
+          const test = current + ' ' + words[i];
+          if (c.measureText(test).width <= maxWidth) {
+            current = test;
+          } else {
+            lines.push(current);
+            current = words[i];
+            if (lines.length === maxLines - 1) {
+              const rest = [current, ...words.slice(i + 1)].join(' ');
+              current = rest;
+              break;
+            }
+          }
+        }
+        lines.push(current);
+        return lines;
+      }
+
+      function getStyleParams() {
+        switch (state.animationStyle) {
+          case 'orbit':
+            return { floatAmp: 22, tiltAmp: 4.0, perspAmp: 0.052, zoomAmp: 1.35, particleSpeed: 1.35 };
+          case 'minimal':
+            return { floatAmp: 8, tiltAmp: 1.2, perspAmp: 0.015, zoomAmp: 0.65, particleSpeed: 0.65 };
+          case 'bold':
+            return { floatAmp: 18, tiltAmp: 3.3, perspAmp: 0.04, zoomAmp: 1.45, particleSpeed: 1.25 };
+          case 'cinematic':
+          default:
+            return { floatAmp: 14, tiltAmp: 2.5, perspAmp: 0.032, zoomAmp: 1.0, particleSpeed: 1.0 };
+        }
+      }
+
+      // ============================================================
+      // 5. FULL 20-SECOND CINEMATIC RENDERER (ZERO WATERMARKS)
+      // ============================================================
+      function renderFrame(tRaw) {
+        const t = Math.max(0, Math.min(DURATION, tRaw));
+        const sp = getStyleParams();
+
+        // Continuous camera push-in & pull-out across 20s
+        let camScale = 1.0;
+        if (t < 4) {
+          camScale = lerp(1.06, 1.0, easeInOutCubic(t / 4));
+        } else if (t < 8) {
+          camScale = lerp(1.0, 1.065, easeInOutCubic((t - 4) / 4));
+        } else if (t < 12) {
+          camScale = lerp(1.065, 1.015, easeInOutCubic((t - 8) / 4));
+        } else if (t < 16) {
+          camScale = lerp(1.015, 1.05, easeInOutCubic((t - 12) / 4));
+        } else {
+          camScale = lerp(1.05, 1.0, easeInOutCubic((t - 16) / 4));
+        }
+        camScale = 1 + (camScale - 1) * sp.zoomAmp;
+        const camShiftX = Math.sin(t * 0.42) * 14 * sp.zoomAmp;
+
+        // 1. Background with camera motion
+        ctx.save();
+        ctx.translate(CANVAS_W / 2 + camShiftX, CANVAS_H / 2);
+        ctx.scale(camScale, camScale);
+        ctx.drawImage(bgCacheCanvas, -CANVAS_W / 2, -CANVAS_H / 2);
+        ctx.restore();
+
+        // 2. Global fade-in from pure obsidian black (0.0s - 0.6s)
+        const globalIntroFade = smoothstep(0.0, 0.7, t);
+
+        // 3. Template Volumetric Lighting & Stage Beams
+        drawLightingLayer(t, sp);
+
+        // 4. Background Fine Golden Particles
+        drawParticles(t, sp, false);
+
+        // 5. Product Stage, Floor Reflection, 2.5D Movement & Specular Sweep
+        drawProductStage(t, sp);
+
+        // 6. Template Frame / Architectural Luxury Overlay
+        drawTemplateOverlay(t);
+
+        // 7. Foreground Out-of-Focus Golden Bokeh
+        drawParticles(t, sp, true);
+
+        // 8. 5-Scene Typography & Animated CTA
+        drawScenesTypography(t, sp);
+
+        // 9. Cinematic Vignette & Opening Fade
+        const vig = ctx.createRadialGradient(540, 920, 430, 540, 960, 1220);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(0,0,0,0.62)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+        if (globalIntroFade < 1) {
+          ctx.fillStyle = `rgba(4,4,6,${1 - globalIntroFade})`;
+          ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+        }
+      }
+
+      function drawLightingLayer(t, sp) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+
+        // Ambient golden aura behind center stage
+        const pulse = 0.75 + 0.25 * Math.sin(t * 1.15);
+        const auraAlpha = (t < 3 ? 0.26 : 0.46) * pulse;
+        ctx.globalAlpha = auraAlpha;
+        const auraSize = state.template === 'SPOTLIGHT' ? 880 : 980;
+        ctx.drawImage(sprites.glowGold, 540 - auraSize / 2, 820 - auraSize / 2, auraSize, auraSize);
+
+        // Sweeping diagonal golden light rays
+        const rayCount = state.template === 'SPOTLIGHT' ? 2 : 3;
+        for (let i = 0; i < rayCount; i++) {
+          const swing = Math.sin(t * (0.45 + i * 0.14) + i * 1.7);
+          const xTop = 540 + swing * 240;
+          const xBot = 540 + swing * 420;
+          const beamW = state.template === 'SPOTLIGHT' ? 270 : 180;
+          const grad = ctx.createLinearGradient(xTop, 0, xBot, 1650);
+          grad.addColorStop(0, state.template === 'STUDIO'
+            ? 'rgba(255, 248, 225, 0.12)'
+            : 'rgba(245, 219, 130, 0.15)');
+          grad.addColorStop(0.55, 'rgba(212, 175, 55, 0.06)');
+          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+          ctx.globalAlpha = 0.7;
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(xTop - beamW * 0.35, -40);
+          ctx.lineTo(xTop + beamW * 0.35, -40);
+          ctx.lineTo(xBot + beamW * 1.35, 1720);
+          ctx.lineTo(xBot - beamW * 1.35, 1720);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Extra overhead theatrical spotlight cone for SPOTLIGHT template
+        if (state.template === 'SPOTLIGHT') {
+          const spotGrad = ctx.createLinearGradient(540, 0, 540, 1450);
+          spotGrad.addColorStop(0, 'rgba(255, 245, 210, 0.24)');
+          spotGrad.addColorStop(0.6, 'rgba(212, 175, 55, 0.09)');
+          spotGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.globalAlpha = 0.85;
+          ctx.fillStyle = spotGrad;
+          ctx.beginPath();
+          ctx.moveTo(430, -20);
+          ctx.lineTo(650, -20);
+          ctx.lineTo(930, 1460);
+          ctx.lineTo(150, 1460);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      function drawParticles(t, sp, foregroundBokeh) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        for (const p of particles) {
+          if (p.isBokeh !== foregroundBokeh) continue;
+          const py = ((p.y - t * p.speedY * sp.particleSpeed) % (CANVAS_H + 160) + (CANVAS_H + 160)) % (CANVAS_H + 160) - 80;
+          const px = p.x + Math.sin(t * p.swayFreq + p.phase) * p.swayAmp;
+          const twinkle = 0.65 + 0.35 * Math.sin(t * 2.1 + p.phase);
+
+          ctx.globalAlpha = p.alpha * twinkle;
+          if (p.isBokeh) {
+            ctx.drawImage(sprites.bokeh, px - p.size / 2, py - p.size / 2, p.size, p.size);
+          } else {
+            ctx.drawImage(sprites.glowGold, px - p.size * 1.6, py - p.size * 1.6, p.size * 3.2, p.size * 3.2);
+          }
+        }
+        ctx.restore();
+      }
+
+      function drawProductStage(t, sp) {
+        // Product reveal starts smoothly at 3.0s -> 4.3s
+        const revealProgress = easeOutCubic((t - 3.0) / 1.35);
+        const prodAlpha = revealProgress;
+
+        // Subtle teaser halo before product reveals (1.8s - 3.6s)
+        if (t < 4.2) {
+          const teaserAlpha = smoothstep(1.2, 2.8, t) * (1 - smoothstep(3.2, 4.2, t)) * 0.4;
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          ctx.globalAlpha = teaserAlpha;
+          ctx.drawImage(sprites.glowWhite, 540 - 320, 880 - 320, 640, 640);
+          ctx.restore();
+        }
+
+        if (prodAlpha <= 0.005) return;
+
+        // Smooth position transitions across scenes 2, 3, 4, 5
+        const toScene4 = easeInOutCubic((t - 11.4) / 1.15);
+        const toScene5 = easeInOutCubic((t - 15.4) / 1.15);
+
+        let baseY = lerp(890, 675, toScene4);
+        baseY = lerp(baseY, 790, toScene5);
+
+        let sceneScale = lerp(1.0, 0.81, toScene4);
+        sceneScale = lerp(sceneScale, 0.91, toScene5);
+
+        // Reveal rise-up motion
+        const revealRise = (1 - revealProgress) * 140;
+
+        // Continuous 2.5D floating & subtle perspective
+        const floatY = Math.sin(t * 1.45) * sp.floatAmp;
+        const floatX = Math.cos(t * 0.85) * (sp.floatAmp * 0.45);
+        const rotRad = (Math.sin(t * 0.95) * sp.tiltAmp) * (Math.PI / 180);
+        const perspScaleX = 1 - Math.abs(Math.sin(t * 0.72)) * sp.perspAmp;
+
+        const cx = 540 + floatX;
+        const cy = baseY + revealRise + floatY;
+
+        if (!state.productCanvas) {
+          // Sleek luxury placeholder prompt when no product uploaded yet
+          ctx.save();
+          ctx.globalAlpha = prodAlpha * 0.85;
+          ctx.translate(cx, cy);
+          pathRoundRect(ctx, -220, -260, 440, 520, 28);
+          ctx.fillStyle = 'rgba(20, 20, 28, 0.75)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(212, 175, 55, 0.55)';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.fillStyle = '#f5db82';
+          ctx.font = '600 28px Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('UPLOAD PRODUCT', 0, -10);
+          ctx.fillStyle = '#9e9788';
+          ctx.font = '500 22px -apple-system, sans-serif';
+          ctx.fillText('or tap Sample', 0, 32);
+          ctx.restore();
+          return;
+        }
+
+        const pw = state.productCanvas.width;
+        const ph = state.productCanvas.height;
+        const maxW = 660;
+        const maxH = 740;
+        const fit = Math.min(maxW / pw, maxH / ph);
+        const drawW = pw * fit * sceneScale;
+        const drawH = ph * fit * sceneScale;
+
+        // 1. Studio Plinth / Stage Glow & Shadow underneath product
+        const floorY = baseY + (ph * fit * sceneScale) * 0.5 + 32;
+        const shadowScale = clamp01(1 - (floatY / 120));
+
+        ctx.save();
+        ctx.globalAlpha = prodAlpha;
+
+        if (state.template === 'STUDIO') {
+          // Architectural illuminated plinth ring
+          ctx.save();
+          ctx.translate(540, floorY + 12);
+          ctx.scale(1, 0.24);
+          const plinthGrad = ctx.createRadialGradient(0, 0, 20, 0, 0, 340 * sceneScale);
+          plinthGrad.addColorStop(0, 'rgba(245, 219, 130, 0.34)');
+          plinthGrad.addColorStop(0.65, 'rgba(212, 175, 55, 0.12)');
+          plinthGrad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = plinthGrad;
+          ctx.beginPath();
+          ctx.arc(0, 0, 340 * sceneScale, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(245, 219, 130, 0.42)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(0, 0, 260 * sceneScale, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Soft contact shadow ellipse
+        ctx.save();
+        ctx.translate(cx, floorY);
+        ctx.scale(1, 0.22);
+        const shadGrad = ctx.createRadialGradient(0, 0, 10, 0, 0, drawW * 0.56 * shadowScale);
+        shadGrad.addColorStop(0, 'rgba(0, 0, 0, 0.82)');
+        shadGrad.addColorStop(0.55, 'rgba(0, 0, 0, 0.36)');
+        shadGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = shadGrad;
+        ctx.beginPath();
+        ctx.arc(0, 0, drawW * 0.56 * shadowScale, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // 2. Luxury Floor Mirror Reflection (pre-baked soft fade)
+        if (state.reflectionCanvas) {
+          ctx.save();
+          ctx.translate(cx, floorY - 8);
+          ctx.scale(perspScaleX, 1);
+          ctx.globalAlpha = prodAlpha * 0.42 * (1 - toScene4 * 0.45);
+          const refH = drawH * 0.45;
+          ctx.drawImage(state.reflectionCanvas, -drawW / 2, 0, drawW, refH);
+          ctx.restore();
+        }
+
+        // 3. Rim Backlight Halo behind product
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        ctx.globalAlpha = prodAlpha * (state.template === 'SPOTLIGHT' ? 0.62 : 0.46);
+        const haloSize = Math.max(drawW, drawH) * 1.45;
+        ctx.drawImage(sprites.glowGold, cx - haloSize / 2, cy - haloSize / 2, haloSize, haloSize);
+        ctx.restore();
+
+        // 4. Draw Actual Product (preserving original appearance + 2.5D transform)
+        const useFramed = state.frameMode === 'framed' || (state.frameMode === 'auto' && !state.productHasAlpha);
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rotRad);
+        ctx.scale(perspScaleX, 1);
+
+        if (useFramed) {
+          // Subtle luxury rounded card presentation for rectangular opaque photos
+          const radius = 26 * sceneScale;
+          ctx.save();
+          pathRoundRect(ctx, -drawW / 2, -drawH / 2, drawW, drawH, radius);
+          ctx.clip();
+          ctx.drawImage(state.productCanvas, -drawW / 2, -drawH / 2, drawW, drawH);
+
+          // Animated diagonal specular highlight sweep across product (strong in Scene 3 & 5)
+          drawProductSheen(t, drawW, drawH);
+          ctx.restore();
+
+          // Fine gold hairline rim around framed photo
+          pathRoundRect(ctx, -drawW / 2, -drawH / 2, drawW, drawH, radius);
+          const rimGrad = ctx.createLinearGradient(-drawW / 2, -drawH / 2, drawW / 2, drawH / 2);
+          rimGrad.addColorStop(0, 'rgba(245, 219, 130, 0.75)');
+          rimGrad.addColorStop(0.5, 'rgba(212, 175, 55, 0.25)');
+          rimGrad.addColorStop(1, 'rgba(245, 219, 130, 0.75)');
+          ctx.strokeStyle = rimGrad;
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        } else {
+          // Floating clean cutout presentation
+          ctx.drawImage(state.productCanvas, -drawW / 2, -drawH / 2, drawW, drawH);
+
+          // Specular highlight sweep clipped inside product bounding box
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(-drawW / 2, -drawH / 2, drawW, drawH);
+          ctx.clip();
+          drawProductSheen(t, drawW, drawH, 0.32);
+          ctx.restore();
+        }
+
+        ctx.restore();
+        ctx.restore();
+      }
+
+      function drawProductSheen(t, drawW, drawH, maxIntensity = 0.45) {
+        // Trigger smooth shimmer sweeps at ~6s, ~9.5s, ~11s, ~17.5s
+        const showcaseBoost = sceneEnvelope(t, 7.6, 12.2, 0.8) * 0.45 + 0.55;
+        const cycle = (t % 3.4) / 3.4;
+        if (cycle > 0.55) return;
+        const p = cycle / 0.55;
+        const sweepX = lerp(-drawW * 0.85, drawW * 0.85, p);
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        ctx.globalAlpha = maxIntensity * showcaseBoost * Math.sin(p * Math.PI);
+        ctx.rotate(-0.42);
+        ctx.drawImage(sprites.sheen, sweepX - 180, -drawH * 0.85, 360, drawH * 1.7);
+        ctx.restore();
+      }
+
+      function drawTemplateOverlay(t) {
+        ctx.save();
+        if (state.template === 'GOLD') {
+          // Luxury 24K golden border frame + shimmering corner diamonds
+          const m = 42;
+          const grad = ctx.createLinearGradient(0, 0, CANVAS_W, CANVAS_H);
+          grad.addColorStop(0, 'rgba(245, 219, 130, 0.55)');
+          grad.addColorStop(0.5 + 0.25 * Math.sin(t * 0.9), 'rgba(156, 118, 31, 0.2)');
+          grad.addColorStop(1, 'rgba(245, 219, 130, 0.55)');
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2.2;
+          pathRoundRect(ctx, m, m, CANVAS_W - m * 2, CANVAS_H - m * 2, 16);
+          ctx.stroke();
+
+          // Inner hairline corner brackets
+          ctx.strokeStyle = 'rgba(245, 219, 130, 0.45)';
+          ctx.lineWidth = 1.5;
+          const b = 58;
+          const cLen = 48;
+          // Top-left
+          ctx.beginPath();
+          ctx.moveTo(b, b + cLen); ctx.lineTo(b, b); ctx.lineTo(b + cLen, b);
+          // Top-right
+          ctx.moveTo(CANVAS_W - b - cLen, b); ctx.lineTo(CANVAS_W - b, b); ctx.lineTo(CANVAS_W - b, b + cLen);
+          // Bottom-left
+          ctx.moveTo(b, CANVAS_H - b - cLen); ctx.lineTo(b, CANVAS_H - b); ctx.lineTo(b + cLen, CANVAS_H - b);
+          // Bottom-right
+          ctx.moveTo(CANVAS_W - b - cLen, CANVAS_H - b); ctx.lineTo(CANVAS_W - b, CANVAS_H - b); ctx.lineTo(CANVAS_W - b, CANVAS_H - b - cLen);
+          ctx.stroke();
+        } else if (state.template === 'SPOTLIGHT') {
+          // Minimalist vertical framing lines on edges
+          ctx.strokeStyle = 'rgba(245, 219, 130, 0.2)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(56, 90); ctx.lineTo(56, 260);
+          ctx.moveTo(CANVAS_W - 56, 90); ctx.lineTo(CANVAS_W - 56, 260);
+          ctx.moveTo(56, CANVAS_H - 90); ctx.lineTo(56, CANVAS_H - 260);
+          ctx.moveTo(CANVAS_W - 56, CANVAS_H - 90); ctx.lineTo(CANVAS_W - 56, CANVAS_H - 260);
+          ctx.stroke();
+        } else if (state.template === 'STUDIO') {
+          // Clean editorial margin guide
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(48, 48, CANVAS_W - 96, CANVAS_H - 96);
+        }
+        ctx.restore();
+      }
+
+      // ============================================================
+      // 6. FIVE-SCENE TYPOGRAPHY & ANIMATED CTA
+      // ============================================================
+      function drawScenesTypography(t) {
+        const pName = (state.productName || '').trim().toUpperCase();
+        const headline = (state.headline || '').trim().toUpperCase();
+        const desc = (state.description || '').trim();
+        const offer = (state.offer || '').trim().toUpperCase();
+        const ctaText = (state.cta || 'SHOP NOW').trim().toUpperCase();
+
+        // ----------------------------------------------------------
+        // SCENE 1 (0.0s - 4.0s): Cinematic Intro & Headline Entrance
+        // ----------------------------------------------------------
+        const s1Alpha = sceneEnvelope(t, 0.15, 3.85, 0.8);
+        if (s1Alpha > 0.005) {
+          const enter = easeOutCubic((t - 0.2) / 1.1);
+          const exitShift = smoothstep(3.1, 4.1, t) * -36;
+          const slideY = (1 - enter) * 44 + exitShift;
+          const scale = lerp(0.93, 1.0, enter);
+
+          ctx.save();
+          ctx.globalAlpha = s1Alpha;
+          ctx.translate(540, 860 + slideY);
+          ctx.scale(scale, scale);
+          ctx.textAlign = 'center';
+
+          // Product name eyebrow
+          if (pName) {
+            ctx.fillStyle = '#e8c968';
+            ctx.font = '700 28px -apple-system, BlinkMacSystemFont, sans-serif';
+            drawTrackedText(ctx, pName, 0, -145, 7);
+          }
+
+          // Expanding gold hairline rule
+          const ruleW = 240 * easeOutCubic((t - 0.35) / 0.9);
+          const ruleGrad = ctx.createLinearGradient(-ruleW, 0, ruleW, 0);
+          ruleGrad.addColorStop(0, 'rgba(212,175,55,0)');
+          ruleGrad.addColorStop(0.5, '#f5db82');
+          ruleGrad.addColorStop(1, 'rgba(212,175,55,0)');
+          ctx.fillStyle = ruleGrad;
+          ctx.fillRect(-ruleW, -104, ruleW * 2, 2.5);
+
+          // Main Headline
+          if (headline) {
+            const hFontSize = headline.length > 34 ? 62 : 76;
+            ctx.font = `700 ${hFontSize}px Georgia, "Times New Roman", serif`;
+            const lines = wrapLines(ctx, headline, 860, 4);
+            const lineH = hFontSize * 1.24;
+            const startY = -((lines.length - 1) * lineH) / 2 + 24;
+
+            const textGrad = ctx.createLinearGradient(0, startY - 60, 0, startY + lines.length * lineH);
+            textGrad.addColorStop(0, '#fff7dc');
+            textGrad.addColorStop(0.55, '#f0d275');
+            textGrad.addColorStop(1, '#c89b2b');
+            ctx.fillStyle = textGrad;
+
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.75)';
+            ctx.shadowBlur = 18;
+            lines.forEach((line, idx) => {
+              ctx.fillText(line, 0, startY + idx * lineH);
+            });
+            ctx.shadowBlur = 0;
+          }
+
+          ctx.restore();
+        }
+
+        // ----------------------------------------------------------
+        // SCENE 2 (4.0s - 8.0s): Product Reveal Signature Title
+        // ----------------------------------------------------------
+        const s2Alpha = sceneEnvelope(t, 4.1, 7.8, 0.75);
+        if (s2Alpha > 0.005 && pName) {
+          const enter = easeOutCubic((t - 4.15) / 0.95);
+          const slideY = (1 - enter) * 40;
+
+          ctx.save();
+          ctx.globalAlpha = s2Alpha;
+          ctx.translate(540, 1510 + slideY);
+          ctx.textAlign = 'center';
+
+          // Subtle gold accent line
+          const w = 130 * enter;
+          ctx.fillStyle = '#d4af37';
+          ctx.fillRect(-w, -64, w * 2, 2);
+
+          const pFont = pName.length > 22 ? 46 : 56;
+          ctx.font = `700 ${pFont}px Georgia, serif`;
+          ctx.fillStyle = '#fff5d6';
+          ctx.shadowColor = 'rgba(0,0,0,0.85)';
+          ctx.shadowBlur = 14;
+          const pLines = wrapLines(ctx, pName, 860, 2);
+          pLines.forEach((line, idx) => {
+            ctx.fillText(line, 0, idx * (pFont * 1.2));
+          });
+          ctx.shadowBlur = 0;
+
+          ctx.fillStyle = '#d4af37';
+          ctx.font = '600 22px -apple-system, sans-serif';
+          drawTrackedText(ctx, 'SIGNATURE COLLECTION', 0, pLines.length * (pFont * 1.2) + 22, 6);
+          ctx.restore();
+        }
+
+        // ----------------------------------------------------------
+        // SCENE 3 (8.0s - 12.0s): Showcase Minimal Accent Header
+        // ----------------------------------------------------------
+        const s3Alpha = sceneEnvelope(t, 8.1, 11.75, 0.75);
+        if (s3Alpha > 0.005 && pName) {
+          const enter = easeOutCubic((t - 8.1) / 0.85);
+          ctx.save();
+          ctx.globalAlpha = s3Alpha;
+          ctx.translate(540, 210 + (1 - enter) * 20);
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#f5db82';
+          ctx.font = '600 26px -apple-system, sans-serif';
+          drawTrackedText(ctx, pName, 0, 0, 7);
+
+          ctx.fillStyle = 'rgba(212, 175, 55, 0.55)';
+          ctx.fillRect(-70 * enter, 24, 140 * enter, 2);
+          ctx.restore();
+        }
+
+        // ----------------------------------------------------------
+        // SCENE 4 (12.0s - 16.0s): Promotional Offer & Description
+        // ----------------------------------------------------------
+        const s4Alpha = sceneEnvelope(t, 11.9, 15.85, 0.75);
+        if (s4Alpha > 0.005) {
+          const enterOffer = easeOutCubic((t - 12.0) / 0.85);
+          const enterDesc = easeOutCubic((t - 12.35) / 0.9);
+
+          ctx.save();
+          ctx.globalAlpha = s4Alpha;
+          ctx.textAlign = 'center';
+
+          let descStartY = 1260;
+
+          // Offer Pill Card
+          if (offer) {
+            ctx.save();
+            const cardY = 1190 + (1 - enterOffer) * 38;
+            const scale = lerp(0.9, 1.0, enterOffer);
+            ctx.translate(540, cardY);
+            ctx.scale(scale, scale);
+
+            const boxW = Math.min(900, Math.max(520, offer.length * 22 + 120));
+            const boxH = 92;
+
+            pathRoundRect(ctx, -boxW / 2, -boxH / 2, boxW, boxH, 46);
+            const cardBg = ctx.createLinearGradient(-boxW / 2, 0, boxW / 2, 0);
+            cardBg.addColorStop(0, 'rgba(30, 23, 10, 0.92)');
+            cardBg.addColorStop(0.5, 'rgba(54, 40, 14, 0.95)');
+            cardBg.addColorStop(1, 'rgba(30, 23, 10, 0.92)');
+            ctx.fillStyle = cardBg;
+            ctx.fill();
+
+            ctx.strokeStyle = '#f5db82';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            // Shimmer sweep inside offer pill
+            const sweepPhase = ((t - 12.0) % 2.4) / 2.4;
+            if (sweepPhase >= 0 && sweepPhase <= 0.6) {
+              ctx.save();
+              pathRoundRect(ctx, -boxW / 2, -boxH / 2, boxW, boxH, 46);
+              ctx.clip();
+              ctx.globalCompositeOperation = 'screen';
+              ctx.globalAlpha = 0.45 * Math.sin((sweepPhase / 0.6) * Math.PI);
+              const sx = lerp(-boxW * 0.7, boxW * 0.7, sweepPhase / 0.6);
+              ctx.drawImage(sprites.sheen, sx - 180, -boxH, 360, boxH * 2);
+              ctx.restore();
+            }
+
+            ctx.fillStyle = '#fff3c4';
+            const offerSize = offer.length > 32 ? 26 : 31;
+            ctx.font = `700 ${offerSize}px -apple-system, sans-serif`;
+            ctx.textBaseline = 'middle';
+            ctx.fillText(offer, 0, 2);
+            ctx.restore();
+
+            descStartY = 1340;
+          }
+
+          // Supporting Description
+          if (desc) {
+            ctx.save();
+            ctx.translate(540, descStartY + (1 - enterDesc) * 34);
+            ctx.fillStyle = '#f2ede0';
+            ctx.font = '400 38px Georgia, serif';
+            ctx.shadowColor = 'rgba(0,0,0,0.85)';
+            ctx.shadowBlur = 12;
+            const dLines = wrapLines(ctx, desc, 840, 4);
+            dLines.forEach((line, idx) => {
+              ctx.fillText(line, 0, idx * 56);
+            });
+            ctx.shadowBlur = 0;
+            ctx.restore();
+          }
+
+          ctx.restore();
+        }
+
+        // ----------------------------------------------------------
+        // SCENE 5 (16.0s - 20.0s): Strong Hero Shot & Animated CTA
+        // ----------------------------------------------------------
+        const s5Alpha = smoothstep(15.7, 16.55, t);
+        if (s5Alpha > 0.005) {
+          const enterTop = easeOutCubic((t - 15.85) / 0.9);
+          const enterCta = easeOutCubic((t - 16.35) / 0.85);
+
+          ctx.save();
+          ctx.globalAlpha = s5Alpha;
+          ctx.textAlign = 'center';
+
+          // Top Signature & Headline reinforcement
+          ctx.save();
+          ctx.translate(540, 175 + (1 - enterTop) * -28);
+          if (pName) {
+            ctx.fillStyle = '#e8c968';
+            ctx.font = '700 24px -apple-system, sans-serif';
+            drawTrackedText(ctx, pName, 0, 0, 6);
+          }
+          if (headline) {
+            const hSize = headline.length > 34 ? 42 : 48;
+            ctx.font = `700 ${hSize}px Georgia, serif`;
+            ctx.fillStyle = '#fff8e6';
+            ctx.shadowColor = 'rgba(0,0,0,0.85)';
+            ctx.shadowBlur = 14;
+            const hLines = wrapLines(ctx, headline, 880, 2);
+            hLines.forEach((line, idx) => {
+              ctx.fillText(line, 0, 56 + idx * (hSize * 1.18));
+            });
+            ctx.shadowBlur = 0;
+          }
+          ctx.restore();
+
+          // Offer line above CTA
+          if (offer) {
+            ctx.save();
+            ctx.translate(540, 1425 + (1 - enterCta) * 26);
+            ctx.fillStyle = '#f5db82';
+            ctx.font = '700 30px -apple-system, sans-serif';
+            ctx.shadowColor = 'rgba(0,0,0,0.85)';
+            ctx.shadowBlur = 10;
+            ctx.fillText(offer, 0, 0);
+            ctx.shadowBlur = 0;
+            ctx.restore();
+          }
+
+          // Animated Luxury CTA Button
+          ctx.save();
+          const pulse = t > 17.2 ? 1 + 0.024 * Math.sin((t - 17.2) * 4.2) : 1;
+          const ctaScale = lerp(0.82, 1.0, enterCta) * pulse;
+          const ctaY = 1575 + (1 - enterCta) * 48;
+
+          ctx.translate(540, ctaY);
+          ctx.scale(ctaScale, ctaScale);
+
+          const btnW = 580;
+          const btnH = 122;
+
+          // Outer glow aura behind CTA
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          ctx.globalAlpha = 0.52 * enterCta;
+          ctx.drawImage(sprites.glowGold, -390, -170, 780, 340);
+          ctx.restore();
+
+          // Gold metallic button body
+          pathRoundRect(ctx, -btnW / 2, -btnH / 2, btnW, btnH, 61);
+          const btnGrad = ctx.createLinearGradient(-btnW / 2, -btnH / 2, btnW / 2, btnH / 2);
+          btnGrad.addColorStop(0, '#fff0b3');
+          btnGrad.addColorStop(0.35, '#e8c458');
+          btnGrad.addColorStop(0.75, '#c99824');
+          btnGrad.addColorStop(1, '#f5db82');
+          ctx.fillStyle = btnGrad;
+          ctx.fill();
+
+          // Crisp highlight border
+          ctx.strokeStyle = 'rgba(255, 252, 235, 0.75)';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+
+          // Specular sweep across CTA button
+          const ctaSweep = ((t - 16.5) % 1.8) / 1.8;
+          if (t >= 16.8 && ctaSweep <= 0.65) {
+            ctx.save();
+            pathRoundRect(ctx, -btnW / 2, -btnH / 2, btnW, btnH, 61);
+            ctx.clip();
+            ctx.globalCompositeOperation = 'screen';
+            ctx.globalAlpha = 0.6 * Math.sin((ctaSweep / 0.65) * Math.PI);
+            const sx = lerp(-btnW * 0.75, btnW * 0.75, ctaSweep / 0.65);
+            ctx.rotate(-0.3);
+            ctx.drawImage(sprites.sheen, sx - 180, -btnH, 360, btnH * 2);
+            ctx.restore();
+          }
+
+          // CTA Label
+          ctx.fillStyle = '#090704';
+          const cFont = ctaText.length > 16 ? 34 : 40;
+          ctx.font = `800 ${cFont}px -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.textBaseline = 'middle';
+          drawTrackedText(ctx, ctaText, 0, 2, 4);
+
+          ctx.restore();
+          ctx.restore();
+        }
+      }
+
+      // ============================================================
+      // 7. HUD & TIMELINE SYNC
+      // ============================================================
+      function updateHud(t) {
+        const clamped = Math.max(0, Math.min(DURATION, t));
+        el.timeDisplay.textContent = `${clamped.toFixed(1).padStart(4, '0')}s / 20.0s`;
+        el.timelineSlider.value = clamped.toFixed(2);
+
+        let sceneIdx = 0;
+        let sceneName = 'Scene 1: Intro';
+        if (clamped >= 16) { sceneIdx = 4; sceneName = 'Scene 5: CTA'; }
+        else if (clamped >= 12) { sceneIdx = 3; sceneName = 'Scene 4: Offer'; }
+        else if (clamped >= 8) { sceneIdx = 2; sceneName = 'Scene 3: Showcase'; }
+        else if (clamped >= 4) { sceneIdx = 1; sceneName = 'Scene 2: Reveal'; }
+
+        el.sceneBadge.textContent = sceneName;
+        document.querySelectorAll('.scene-jump-btn').forEach((btn, i) => {
+          btn.classList.toggle('active', i === sceneIdx);
+        });
+      }
+
+      function renderAt(t) {
+        state.currentTime = Math.max(0, Math.min(DURATION, t));
+        renderFrame(state.currentTime);
+        updateHud(state.currentTime);
+      }
+
+      // ============================================================
+      // 8. PLAYBACK LOOP (PAUSES CLEANLY BEFORE EXPORT)
+      // ============================================================
+      function startPlayback() {
+        if (state.isExporting) return;
+        if (state.currentTime >= DURATION - 0.05) {
+          state.currentTime = 0;
+        }
+        state.isPlaying = true;
+        state.lastFrameStamp = performance.now();
+        el.playIcon.textContent = '⏸';
+        el.playLabel.textContent = 'Pause Preview';
+
+        const tick = (now) => {
+          if (!state.isPlaying || state.isExporting) return;
+          const dt = Math.min(0.1, (now - state.lastFrameStamp) / 1000);
+          state.lastFrameStamp = now;
+          state.currentTime += dt;
+
+          if (state.currentTime >= DURATION) {
+            state.currentTime = DURATION;
+            renderAt(DURATION);
+            pausePlayback();
+            return;
+          }
+
+          renderAt(state.currentTime);
+          state.playRafId = requestAnimationFrame(tick);
+        };
+
+        cancelAnimationFrame(state.playRafId);
+        state.playRafId = requestAnimationFrame(tick);
+      }
+
+      function pausePlayback() {
+        state.isPlaying = false;
+        if (state.playRafId) {
+          cancelAnimationFrame(state.playRafId);
+          state.playRafId = null;
+        }
+        el.playIcon.textContent = '▶';
+        el.playLabel.textContent = 'Play 20s Commercial';
+      }
+
+      // ============================================================
+      // 9. PRODUCT PHOTO UPLOAD (ANDROID GALLERY + FALLBACKS)
+      // ============================================================
+      function showUploadError(msg) {
+        el.uploadError.textContent = msg;
+        el.uploadError.classList.add('visible');
+        el.uploadSuccess.classList.remove('visible');
+      }
+
+      function showUploadSuccess(msg) {
+        el.uploadSuccess.textContent = msg;
+        el.uploadSuccess.classList.add('visible');
+        el.uploadError.classList.remove('visible');
+      }
+
+      function clearUploadMessages() {
+        el.uploadError.classList.remove('visible');
+        el.uploadSuccess.classList.remove('visible');
+      }
+
+      async function decodeImageFromFile(file) {
+        // Strategy 1: FileReader DataURL -> Image + decode()
+        const tryDataUrl = () => new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('FileReader failed to read image file.'));
+          reader.onload = async () => {
+            try {
+              const img = new Image();
+              img.onload = () => resolve(img);
+              img.onerror = () => reject(new Error('Image decoding failed from DataURL.'));
+              img.src = reader.result;
+              if (typeof img.decode === 'function') {
+                try {
+                  await img.decode();
+                  resolve(img);
+                } catch (_) {
+                  // Wait for onload/onerror if decode rejects prematurely
+                }
+              }
+            } catch (err) {
+              reject(err);
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+
+        // Strategy 2: ObjectURL -> Image
+        const tryObjectUrl = () => new Promise((resolve, reject) => {
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            URL.revokeObjectURL(url);
+            resolve(img);
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(url);
+            reject(new Error('ObjectURL image decode failed.'));
+          };
+          img.src = url;
+        });
+
+        // Strategy 3: createImageBitmap
+        const tryBitmap = async () => {
+          if (typeof createImageBitmap !== 'function') {
+            throw new Error('createImageBitmap unavailable');
+          }
+          return await createImageBitmap(file);
+        };
+
+        try {
+          return await tryDataUrl();
+        } catch (e1) {
+          try {
+            return await tryObjectUrl();
+          } catch (e2) {
+            return await tryBitmap();
+          }
+        }
+      }
+
+      function commitProductSource(source, fileName, fileSizeBytes) {
+        const srcW = source.naturalWidth || source.width;
+        const srcH = source.naturalHeight || source.height;
+        if (!srcW || !srcH) {
+          throw new Error('Decoded image has invalid dimensions (0×0).');
+        }
+
+        // Downscale oversized mobile camera photos safely to max 1400px while preserving aspect ratio
+        const maxDim = 1400;
+        const scale = Math.min(1, maxDim / Math.max(srcW, srcH));
+        const w = Math.max(1, Math.round(srcW * scale));
+        const h = Math.max(1, Math.round(srcH * scale));
+
+        const pCanvas = document.createElement('canvas');
+        pCanvas.width = w;
+        pCanvas.height = h;
+        const pCtx = pCanvas.getContext('2d');
+        pCtx.imageSmoothingEnabled = true;
+        pCtx.imageSmoothingQuality = 'high';
+        pCtx.drawImage(source, 0, 0, w, h);
+
+        // Release ImageBitmap if used
+        if (typeof source.close === 'function') {
+          try { source.close(); } catch (_) {}
+        }
+
+        // Detect transparency on corners & edges
+        let hasAlpha = false;
+        try {
+          const checkPts = [
+            [2, 2], [w - 3, 2], [2, h - 3], [w - 3, h - 3],
+            [Math.floor(w / 2), 2], [2, Math.floor(h / 2)]
+          ];
+          for (const [px, py] of checkPts) {
+            const d = pCtx.getImageData(Math.max(0, px), Math.max(0, py), 1, 1).data;
+            if (d[3] < 245) {
+              hasAlpha = true;
+              break;
+            }
+          }
+        } catch (_) {
+          hasAlpha = false;
+        }
+
+        // Pre-bake soft fading floor reflection sprite
+        const refH = Math.max(1, Math.round(h * 0.45));
+        const rCanvas = document.createElement('canvas');
+        rCanvas.width = w;
+        rCanvas.height = refH;
+        const rCtx = rCanvas.getContext('2d');
+        rCtx.save();
+        rCtx.translate(0, refH);
+        rCtx.scale(1, -0.45);
+        rCtx.drawImage(pCanvas, 0, 0);
+        rCtx.restore();
+
+        rCtx.globalCompositeOperation = 'destination-in';
+        const fade = rCtx.createLinearGradient(0, 0, 0, refH);
+        fade.addColorStop(0, 'rgba(0,0,0,0.45)');
+        fade.addColorStop(0.75, 'rgba(0,0,0,0.08)');
+        fade.addColorStop(1, 'rgba(0,0,0,0)');
+        rCtx.fillStyle = fade;
+        rCtx.fillRect(0, 0, w, refH);
+
+        state.productCanvas = pCanvas;
+        state.reflectionCanvas = rCanvas;
+        state.productHasAlpha = hasAlpha;
+        state.productFileName = fileName;
+
+        // Update thumbnail UI
+        try {
+          el.photoThumb.src = pCanvas.toDataURL('image/png');
+        } catch (_) {}
+        el.photoNameLabel.textContent = fileName;
+        const sizeStr = fileSizeBytes ? ` • ${(fileSizeBytes / (1024 * 1024)).toFixed(2)} MB` : '';
+        el.photoMeta.textContent = `${srcW} × ${srcH} px${hasAlpha ? ' • Transparent' : ''}${sizeStr}`;
+        el.photoPreviewRow.classList.add('visible');
+
+        // Jump smoothly to Reveal if currently sitting at 0.0s so user immediately sees their uploaded product
+        if (!state.isPlaying && state.currentTime < 3.6) {
+          renderAt(5.5);
+        } else {
+          renderAt(state.currentTime);
+        }
+      }
+
+      async function handleFileSelect(file) {
+        clearUploadMessages();
+        if (!file) return;
+
+        const maxBytes = 15 * 1024 * 1024;
+        if (file.size > maxBytes) {
+          showUploadError(`File exceeds 15 MB limit (${(file.size / (1024 * 1024)).toFixed(1)} MB). Please choose a smaller photo.`);
+          return;
+        }
+
+        const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+        const extValid = /\.(jpe?g|png|webp)$/i.test(file.name || '');
+        const typeLower = (file.type || '').toLowerCase();
+
+        if (typeLower && !allowedTypes.includes(typeLower) && !extValid) {
+          showUploadError(`Unsupported format "${file.type}". Please upload JPG, JPEG, PNG, or WEBP.`);
+          return;
+        }
+        if (!typeLower && !extValid) {
+          showUploadError('Unsupported or unknown file format. Please select a JPG, PNG, or WEBP image.');
+          return;
+        }
+
+        try {
+          const decoded = await decodeImageFromFile(file);
+          commitProductSource(decoded, file.name || 'product-photo', file.size);
+          showUploadSuccess('Product photo loaded cleanly and ready for your 20s commercial.');
+        } catch (err) {
+          showUploadError(`Failed to load image: ${err.message || 'Corrupted or unsupported image data.'}`);
+        }
+      }
+
+      // Local procedural luxury perfume flacon for instant zero-network testing
+      function loadSampleLuxuryProduct() {
+        clearUploadMessages();
+        const c = document.createElement('canvas');
+        c.width = 760;
+        c.height = 1040;
+        const g = c.getContext('2d');
+
+        // Bottle shadow base
+        const bodyGrad = g.createLinearGradient(170, 320, 590, 920);
+        bodyGrad.addColorStop(0, '#3a2c12');
+        bodyGrad.addColorStop(0.28, '#e3be58');
+        bodyGrad.addColorStop(0.5, '#19140b');
+        bodyGrad.addColorStop(0.75, '#f2d57c');
+        bodyGrad.addColorStop(1, '#261d0c');
+
+        // Crystal outer frame
+        pathRoundRect(g, 165, 310, 430, 620, 44);
+        g.fillStyle = bodyGrad;
+        g.fill();
+        g.strokeStyle = '#fff0b3';
+        g.lineWidth = 4;
+        g.stroke();
+
+        // Inner glass liquid reservoir
+        const liqGrad = g.createLinearGradient(200, 360, 560, 880);
+        liqGrad.addColorStop(0, '#785616');
+        liqGrad.addColorStop(0.45, '#f4d36e');
+        liqGrad.addColorStop(1, '#4f3509');
+        pathRoundRect(g, 200, 355, 360, 530, 26);
+        g.fillStyle = liqGrad;
+        g.fill();
+
+        // Specular vertical glass highlight
+        const spec = g.createLinearGradient(225, 355, 285, 355);
+        spec.addColorStop(0, 'rgba(255,255,255,0)');
+        spec.addColorStop(0.5, 'rgba(255,252,235,0.55)');
+        spec.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = spec;
+        g.fillRect(225, 365, 60, 510);
+
+        // Neck collar
+        const neckGrad = g.createLinearGradient(310, 250, 450, 250);
+        neckGrad.addColorStop(0, '#916c1b');
+        neckGrad.addColorStop(0.5, '#fff0b3');
+        neckGrad.addColorStop(1, '#856117');
+        g.fillStyle = neckGrad;
+        g.fillRect(310, 250, 140, 62);
+
+        // Luxury brushed gold cap
+        const capGrad = g.createLinearGradient(265, 95, 495, 250);
+        capGrad.addColorStop(0, '#705212');
+        capGrad.addColorStop(0.35, '#f7de88');
+        capGrad.addColorStop(0.65, '#b88a24');
+        capGrad.addColorStop(1, '#4e380b');
+        pathRoundRect(g, 265, 95, 230, 160, 18);
+        g.fillStyle = capGrad;
+        g.fill();
+        g.strokeStyle = '#ffefc2';
+        g.lineWidth = 3;
+        g.stroke();
+
+        // Luxury center label plate on flacon
+        pathRoundRect(g, 245, 515, 270, 200, 12);
+        g.fillStyle = '#0a0907';
+        g.fill();
+        g.strokeStyle = '#e5c158';
+        g.lineWidth = 3;
+        g.stroke();
+
+        g.textAlign = 'center';
+        g.fillStyle = '#f5db82';
+        g.font = '700 34px Georgia, serif';
+        g.fillText('AURA', 380, 595);
+        g.fillStyle = '#d4af37';
+        g.font = '600 18px -apple-system, sans-serif';
+        g.fillText('ELIXIR NO. 5', 380, 636);
+        g.fillStyle = '#9e9788';
+        g.font = '500 14px -apple-system, sans-serif';
+        g.fillText('EXTRAIT DE PARFUM', 380, 672);
+
+        commitProductSource(c, 'sample-luxury-flacon.png', 0);
+        showUploadSuccess('Sample luxury flacon loaded. Upload your own photo anytime!');
+      }
+
+      function clearProductPhoto() {
+        state.productCanvas = null;
+        state.reflectionCanvas = null;
+        state.productHasAlpha = false;
+        state.productFileName = '';
+        el.fileInput.value = '';
+        el.photoPreviewRow.classList.remove('visible');
+        clearUploadMessages();
+        renderAt(state.currentTime);
+      }
+
+      // ============================================================
+      // 10. OPTIONAL AI BACKGROUND API INTEGRATION
+      // ============================================================
+      function setAiStatus(type, msg) {
+        el.aiStatus.className = 'msg-box visible ' + (type === 'error' ? 'msg-error' : type === 'success' ? 'msg-success' : 'msg-info');
+        el.aiStatus.textContent = msg;
+      }
+
+      function loadImageCorsSafe(src) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          if (/^https?:/i.test(src)) {
+            img.crossOrigin = 'anonymous';
+          }
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error('Failed to load generated image. Ensure the URL is valid and CORS-enabled.'));
+          img.src = src;
+        });
+      }
+
+      async function generateAiBackground() {
+        const endpoint = el.inputAiEndpoint.value.trim();
+        const apiKey = el.inputAiKey.value.trim();
+        const prompt = el.inputAiPrompt.value.trim();
+
+        if (!endpoint) {
+          setAiStatus('error', 'No API endpoint configured. Enter a valid HTTPS image generation endpoint URL, or use the built-in templates without an API.');
+          return;
+        }
+        if (!/^https?:\/\//i.test(endpoint)) {
+          setAiStatus('error', 'API Endpoint URL must start with http:// or https://');
+          return;
+        }
+        if (!prompt) {
+          setAiStatus('error', 'Please enter a background prompt before generating.');
+          return;
+        }
+
+        el.btnGenerateAiBg.disabled = true;
+        setAiStatus('info', 'Requesting AI background from your endpoint...');
+
+        try {
+          const headers = { 'Content-Type': 'application/json' };
+          if (apiKey) headers['Authorization'] = `Bearer ${apiKey}`;
+
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({
+              prompt,
+              width: 1080,
+              height: 1920,
+              aspect_ratio: '9:16'
+            })
+          });
+
+          if (!response.ok) {
+            const errTxt = await response.text().catch(() => '');
+            throw new Error(`HTTP ${response.status} ${response.statusText}${errTxt ? ': ' + errTxt.slice(0, 140) : ''}`);
+          }
+
+          const contentType = (response.headers.get('content-type') || '').toLowerCase();
+          let imgSrc = null;
+
+          if (contentType.startsWith('image/')) {
+            const blob = await response.blob();
+            imgSrc = URL.createObjectURL(blob);
+          } else {
+            const data = await response.json();
+            if (data.imageUrl) imgSrc = data.imageUrl;
+            else if (data.url) imgSrc = data.url;
+            else if (data.image) imgSrc = data.image.startsWith('data:') ? data.image : `data:image/png;base64,${data.image}`;
+            else if (data.image_base64) imgSrc = `data:image/png;base64,${data.image_base64}`;
+            else if (Array.isArray(data.data) && data.data[0]) {
+              const first = data.data[0];
+              if (first.url) imgSrc = first.url;
+              else if (first.b64_json) imgSrc = `data:image/png;base64,${first.b64_json}`;
+            } else if (Array.isArray(data.output) && typeof data.output[0] === 'string') {
+              imgSrc = data.output[0];
+            }
+          }
+
+          if (!imgSrc) {
+            throw new Error('API responded without a recognized image URL or base64 payload.');
+          }
+
+          const img = await loadImageCorsSafe(imgSrc);
+          state.aiBgImage = img;
+          setActiveBackground('custom');
+          setAiStatus('success', 'AI background applied! Note: If your remote API omits CORS headers, video export may be blocked by browser security.');
+        } catch (err) {
+          setAiStatus('error', `AI generation failed: ${err.message}`);
+        } finally {
+          el.btnGenerateAiBg.disabled = false;
+        }
+      }
+
+      function clearAiBackground() {
+        state.aiBgImage = null;
+        if (state.bgPreset === 'custom') {
+          setActiveBackground('obsidian');
+        } else {
+          rebuildBackgroundCache();
+          renderAt(state.currentTime);
+        }
+        setAiStatus('info', 'AI background cleared. Using built-in luxury background.');
+      }
+
+      // ============================================================
+      // 11. EXPORT: FULL 20-SECOND VIDEO & HIGH-RES PNG
+      // ============================================================
+      function setExportStatus(type, msg) {
+        if (!msg) {
+          el.exportStatus.classList.remove('visible');
+          return;
+        }
+        el.exportStatus.className = 'msg-box visible ' + (type === 'error' ? 'msg-error' : type === 'success' ? 'msg-success' : 'msg-info');
+        el.exportStatus.textContent = msg;
+      }
+
+      function getSupportedVideoCodec() {
+        if (typeof MediaRecorder === 'undefined') return null;
+        const candidates = [
+          { mime: 'video/mp4;codecs=avc1.42E01E', ext: 'mp4', label: 'MP4 (H.264)' },
+          { mime: 'video/mp4;codecs=h264', ext: 'mp4', label: 'MP4 (H.264)' },
+          { mime: 'video/mp4', ext: 'mp4', label: 'MP4' },
+          { mime: 'video/webm;codecs=vp9', ext: 'webm', label: 'WebM (VP9)' },
+          { mime: 'video/webm;codecs=vp8', ext: 'webm', label: 'WebM (VP8)' },
+          { mime: 'video/webm', ext: 'webm', label: 'WebM' }
+        ];
+        for (const c of candidates) {
+          try {
+            if (MediaRecorder.isTypeSupported(c.mime)) return c;
+          } catch (_) {}
+        }
+        return { mime: '', ext: 'webm', label: 'WebM' };
+      }
+
+      function isCanvasTainted() {
+        try {
+          ctx.getImageData(0, 0, 1, 1);
+          return false;
+        } catch (_) {
+          return true;
+        }
+      }
+
+      function setUiLockedForExport(locked) {
+        const lockEls = [
+          el.btnExportVideo, el.btnExportPng, el.btnPlayPause, el.btnRestart,
+          el.timelineSlider, el.btnChoosePhoto, el.btnLoadSample, el.btnClearPhoto,
+          el.btnDemoProduct, el.btnResetAll
+        ];
+        lockEls.forEach(node => { if (node) node.disabled = locked; });
+      }
+
+      function cleanupExportPipeline() {
+        if (state.exportRafId) {
+          cancelAnimationFrame(state.exportRafId);
+          state.exportRafId = null;
+        }
+        if (state.exportTimeoutId) {
+          clearTimeout(state.exportTimeoutId);
+          state.exportTimeoutId = null;
+        }
+        if (state.exportStream) {
+          try {
+            state.exportStream.getTracks().forEach(tr => tr.stop());
+          } catch (_) {}
+          state.exportStream = null;
+        }
+        state.exportRecorder = null;
+        state.isExporting = false;
+        setUiLockedForExport(false);
+        el.exportProgressWrap.classList.remove('visible');
+      }
+
+      function exportHighResPng() {
+        if (state.isExporting) return;
+        setExportStatus('', '');
+
+        if (!state.productCanvas) {
+          setExportStatus('error', 'Please upload a product photo (or tap Sample) before exporting.');
+          return;
+        }
+        if (isCanvasTainted()) {
+          setExportStatus('error', 'Cannot export PNG because an external AI background image lacks CORS permission.');
+          return;
+        }
+
+        // If sitting at intro 0.0s where product hasn't entered yet, render the commanding 18.2s Hero Shot
+        const targetTime = state.currentTime < 3.6 ? 18.2 : state.currentTime;
+        const wasPlaying = state.isPlaying;
+        pausePlayback();
+        renderAt(targetTime);
+
+        el.canvas.toBlob((blob) => {
+          if (!blob) {
+            setExportStatus('error', 'PNG export failed on this browser.');
+            return;
+          }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `luxury-ad-${targetTime.toFixed(1)}s.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 60000);
+
+          const label = targetTime === 18.2 && state.currentTime === 18.2
+            ? 'Exported 1080×1920 Hero Poster PNG.'
+            : `Exported 1080×1920 PNG frame at ${targetTime.toFixed(1)}s.`;
+          setExportStatus('success', label);
+          if (wasPlaying) startPlayback();
+        }, 'image/png');
+      }
+
+      function start20sVideoExport() {
+        if (state.isExporting) return;
+        setExportStatus('', '');
+        el.exportReadyBox.classList.remove('visible');
+
+        if (!state.productCanvas) {
+          setExportStatus('error', 'Please upload a product photo (or tap Sample) before exporting your 20-second commercial.');
+          return;
+        }
+
+        if (typeof el.canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
+          setExportStatus('error', 'Video recording (captureStream / MediaRecorder) is not supported in this browser. Please open in Android Chrome or use Export PNG.');
+          return;
+        }
+
+        if (isCanvasTainted()) {
+          setExportStatus('error', 'Video export blocked: the remote AI background image lacks CORS headers.');
+          return;
+        }
+
+        const codec = getSupportedVideoCodec();
+        if (!codec) {
+          setExportStatus('error', 'MediaRecorder is unavailable on this device.');
+          return;
+        }
+
+        // Stop any running preview loop completely so nothing competes with export
+        pausePlayback();
+
+        state.isExporting = true;
+        state.exportAbort = false;
+        setUiLockedForExport(true);
+        el.exportProgressWrap.classList.add('visible');
+        el.exportProgressBar.style.width = '0%';
+        el.exportProgressText.textContent = `Recording 0.0s / 20.0s (0%) • ${codec.label}`;
+
+        // Pre-render exact Frame 0 before starting stream capture
+        renderAt(0);
+
+        let stream;
+        let recorder;
+        const chunks = [];
+
+        try {
+          stream = el.canvas.captureStream(30);
+          state.exportStream = stream;
+
+          const opts = {};
+          if (codec.mime) opts.mimeType = codec.mime;
+          opts.videoBitsPerSecond = 6000000;
+
+          try {
+            recorder = new MediaRecorder(stream, opts);
+          } catch (_) {
+            // Fallback without explicit bitrate if device rejects it
+            recorder = codec.mime ? new MediaRecorder(stream, { mimeType: codec.mime }) : new MediaRecorder(stream);
+          }
+          state.exportRecorder = recorder;
+        } catch (err) {
+          cleanupExportPipeline();
+          setExportStatus('error', `Could not initialize video recorder: ${err.message}`);
+          return;
+        }
+
+        recorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) {
+            chunks.push(ev.data);
+          }
+        };
+
+        recorder.onerror = (ev) => {
+          const msg = ev && ev.error ? ev.error.message : 'Recording error occurred.';
+          cleanupExportPipeline();
+          setExportStatus('error', `Video recording failed: ${msg}`);
+        };
+
+        recorder.onstop = () => {
+          const wasAborted = state.exportAbort;
+          const recordedMime = recorder.mimeType || codec.mime || 'video/webm';
+          const outExt = recordedMime.includes('mp4') ? 'mp4' : 'webm';
+          cleanupExportPipeline();
+
+          if (wasAborted) {
+            setExportStatus('info', 'Video export cancelled.');
+            return;
+          }
+
+          if (!chunks.length) {
+            setExportStatus('error', 'No video frames were captured. Please keep the browser tab open during export.');
+            return;
+          }
+
+          const blob = new Blob(chunks, { type: recordedMime });
+          if (blob.size < 1024) {
+            setExportStatus('error', 'Recorded video file was empty. Try again in Android Chrome.');
+            return;
+          }
+
+          if (state.lastVideoUrl) {
+            URL.revokeObjectURL(state.lastVideoUrl);
+          }
+          const videoUrl = URL.createObjectURL(blob);
+          state.lastVideoUrl = videoUrl;
+
+          const fileName = `luxury-commercial-20s.${outExt}`;
+          el.exportDownloadLink.href = videoUrl;
+          el.exportDownloadLink.download = fileName;
+          el.exportFileInfo.textContent = `${(blob.size / (1024 * 1024)).toFixed(2)} MB • ${outExt.toUpperCase()}`;
+          el.exportReadyBox.classList.add('visible');
+          setExportStatus('success', `20-second ${outExt.toUpperCase()} commercial exported! Tap "Download 20s Video File" if auto-download didn't start.`);
+
+          // Attempt automatic download trigger
+          try {
+            const autoA = document.createElement('a');
+            autoA.href = videoUrl;
+            autoA.download = fileName;
+            document.body.appendChild(autoA);
+            autoA.click();
+            document.body.removeChild(autoA);
+          } catch (_) {}
+        };
+
+        // Start recording in 250ms chunks for steady Android Chrome memory handling
+        try {
+          recorder.start(250);
+        } catch (err) {
+          cleanupExportPipeline();
+          setExportStatus('error', `Failed to start recording: ${err.message}`);
+          return;
+        }
+
+        const startMs = performance.now();
+        let stopTriggered = false;
+
+        const finishRecording = () => {
+          if (stopTriggered) return;
+          stopTriggered = true;
+          renderAt(DURATION);
+          el.exportProgressBar.style.width = '100%';
+          el.exportProgressText.textContent = `Finalizing 20.0s / 20.0s (100%)...`;
+          if (recorder.state === 'recording') {
+            try {
+              recorder.stop();
+            } catch (_) {
+              cleanupExportPipeline();
+            }
+          }
+        };
+
+        const exportTick = (now) => {
+          if (state.exportAbort || stopTriggered) return;
+
+          const elapsed = (now - startMs) / 1000;
+          const t = Math.min(DURATION, elapsed);
+          renderAt(t);
+
+          const pct = Math.min(100, Math.round((t / DURATION) * 100));
+          el.exportProgressBar.style.width = `${pct}%`;
+          el.exportProgressText.textContent = `Recording ${t.toFixed(1)}s / 20.0s (${pct}%) • ${codec.label}`;
+
+          if (elapsed >= DURATION) {
+            finishRecording();
+            return;
+          }
+
+          state.exportRafId = requestAnimationFrame(exportTick);
+        };
+
+        // Hard safety guard guarantees recording stops accurately right after 20.0 seconds
+        state.exportTimeoutId = setTimeout(finishRecording, 20060);
+        state.exportRafId = requestAnimationFrame(exportTick);
+      }
+
+      function cancel20sExport() {
+        if (!state.isExporting) return;
+        state.exportAbort = true;
+        if (state.exportRecorder && state.exportRecorder.state === 'recording') {
+          try { state.exportRecorder.stop(); } catch (_) { cleanupExportPipeline(); }
+        } else {
+          cleanupExportPipeline();
+        }
+      }
+
+      // ============================================================
+      // 12. UI EVENT BINDINGS
+      // ============================================================
+      function setActiveTemplate(tpl) {
+        state.template = tpl;
+        document.querySelectorAll('.template-card').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.template === tpl);
+        });
+        rebuildBackgroundCache();
+        renderAt(state.currentTime);
+      }
+
+      function setActiveBackground(bg) {
+        if (bg === 'custom' && !state.aiBgImage) {
+          // Switch to AI tab if user clicks AI Custom before generating one
+          switchTab('ai');
+          setAiStatus('info', 'Configure your API endpoint and generate an AI background first, or pick a preset backdrop.');
+          return;
+        }
+        state.bgPreset = bg;
+        document.querySelectorAll('.bg-swatch').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.bg === bg);
+        });
+        rebuildBackgroundCache();
+        renderAt(state.currentTime);
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabName);
+        });
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+          panel.classList.toggle('active', panel.id === `tab-${tabName}`);
+        });
+      }
+
+      function resetAllSettings() {
+        pausePlayback();
+        state.productName = 'AURA ELIXIR NO. 5';
+        state.headline = 'CRAFTED FOR PURE RADIANCE';
+        state.description = 'Ultra-refined golden botanical essence sealed in a hand-finished crystal flacon for timeless allure.';
+        state.offer = 'LIMITED EDITION • 20% OFF TODAY';
+        state.cta = 'SHOP NOW';
+        state.animationStyle = 'cinematic';
+        state.frameMode = 'auto';
+
+        el.inputProductName.value = state.productName;
+        el.inputHeadline.value = state.headline;
+        el.inputDescription.value = state.description;
+        el.inputOffer.value = state.offer;
+        el.inputCta.value = state.cta;
+        el.selectAnimation.value = state.animationStyle;
+        el.productFrameSelect.value = state.frameMode;
+
+        setActiveTemplate('GOLD');
+        setActiveBackground('obsidian');
+        renderAt(0);
+      }
+
+      function bindEvents() {
+        // Tabs
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // Playback & timeline
+        el.btnPlayPause.addEventListener('click', () => {
+          if (state.isPlaying) pausePlayback();
+          else startPlayback();
+        });
+
+        el.btnRestart.addEventListener('click', () => {
+          pausePlayback();
+          renderAt(0);
+        });
+
+        el.timelineSlider.addEventListener('input', (e) => {
+          pausePlayback();
+          renderAt(parseFloat(e.target.value) || 0);
+        });
+
+        document.querySelectorAll('.scene-jump-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.isExporting) return;
+            pausePlayback();
+            const target = parseFloat(btn.dataset.time) || 0;
+            // Jump slightly inside scene for immediate visual impact
+            const previewOffset = target === 0 ? 1.4 : target + 1.1;
+            renderAt(previewOffset);
+          });
+        });
+
+        // Header actions
+        el.btnDemoProduct.addEventListener('click', loadSampleLuxuryProduct);
+        el.btnResetAll.addEventListener('click', resetAllSettings);
+
+        // File upload
+        el.btnChoosePhoto.addEventListener('click', () => el.fileInput.click());
+        el.btnLoadSample.addEventListener('click', loadSampleLuxuryProduct);
+        el.btnClearPhoto.addEventListener('click', clearProductPhoto);
+
+        el.fileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) handleFileSelect(file);
+        });
+
+        el.uploadZone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          el.uploadZone.classList.add('dragover');
+        });
+        el.uploadZone.addEventListener('dragleave', () => {
+          el.uploadZone.classList.remove('dragover');
+        });
+        el.uploadZone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          el.uploadZone.classList.remove('dragover');
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) handleFileSelect(file);
+        });
+
+        el.productFrameSelect.addEventListener('change', (e) => {
+          state.frameMode = e.target.value;
+          renderAt(state.currentTime);
+        });
+
+        // Copy inputs (live update)
+        const bindText = (input, key) => {
+          input.addEventListener('input', () => {
+            state[key] = input.value;
+            renderAt(state.currentTime);
+          });
+        };
+        bindText(el.inputProductName, 'productName');
+        bindText(el.inputHeadline, 'headline');
+        bindText(el.inputDescription, 'description');
+        bindText(el.inputOffer, 'offer');
+        bindText(el.inputCta, 'cta');
+
+        // Templates, animation style & backgrounds
+        document.querySelectorAll('.template-card').forEach(btn => {
+          btn.addEventListener('click', () => setActiveTemplate(btn.dataset.template));
+        });
+
+        el.selectAnimation.addEventListener('change', (e) => {
+          state.animationStyle = e.target.value;
+          renderAt(state.currentTime);
+        });
+
+        document.querySelectorAll('.bg-swatch').forEach(btn => {
+          btn.addEventListener('click', () => setActiveBackground(btn.dataset.bg));
+        });
+
+        // AI Background
+        el.btnGenerateAiBg.addEventListener('click', generateAiBackground);
+        el.btnClearAiBg.addEventListener('click', clearAiBackground);
+
+        // Export
+        el.btnExportVideo.addEventListener('click', start20sVideoExport);
+        el.btnCancelExport.addEventListener('click', cancel20sExport);
+        el.btnExportPng.addEventListener('click', exportHighResPng);
+      }
+
+      // ============================================================
+      // 13. INITIALIZATION
+      // ============================================================
+      function init() {
+        buildSprites();
+        rebuildBackgroundCache();
+        bindEvents();
+        loadSampleLuxuryProduct();
+        renderAt(1.4);
+      }
+
+      init();
+    })();
+  </script>
 </body>
 </html>
+```
